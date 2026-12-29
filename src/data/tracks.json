@@ -1,0 +1,110 @@
+[
+  {
+    "id": "porchlight",
+    "title": "Porchlight",
+    "artist": "Wren Hallow",
+    "length": "2:48",
+    "tags": ["warm", "acoustic", "hopeful", "guitar"],
+    "cover": {"sym": 6, "k": 7.5, "key": "#ff4311", "rim": "#5aa9ff"},
+    "music": {"bpm": 84, "voice": "pluck", "drums": "none", "chords": [[57, 61, 64, 69], [52, 56, 59, 64], [54, 57, 61, 66], [50, 54, 57, 62]]}
+  },
+  {
+    "id": "undertow",
+    "title": "Undertow",
+    "artist": "Kite Theory",
+    "length": "4:02",
+    "tags": ["tense", "dark", "synth", "pulsing"],
+    "cover": {"sym": 5, "k": 9, "key": "#1540ff", "rim": "#ff6a4d"},
+    "music": {"bpm": 108, "voice": "pulse", "drums": "low", "chords": [[45, 52, 57, 60], [45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 58]]}
+  },
+  {
+    "id": "slow-tide",
+    "title": "Slow Tide",
+    "artist": "Ines Vale",
+    "length": "4:18",
+    "tags": ["calm", "piano", "gentle", "sparse"],
+    "cover": {"sym": 3, "k": 5, "key": "#00a88f", "rim": "#ffd9a8"},
+    "music": {"bpm": 62, "voice": "keys", "drums": "none", "chords": [[48, 55, 64, 67], [45, 52, 60, 64], [41, 48, 57, 60], [43, 50, 59, 62]]}
+  },
+  {
+    "id": "neon-laundry",
+    "title": "Neon Laundry",
+    "artist": "Velvet Commute",
+    "length": "3:26",
+    "tags": ["synth", "night", "driving", "retro"],
+    "cover": {"sym": 7, "k": 8, "key": "#ff1f7a", "rim": "#35d6ff"},
+    "music": {"bpm": 100, "voice": "pulse", "drums": "low", "chords": [[53, 57, 60, 64], [55, 59, 62, 65], [52, 55, 59, 62], [57, 60, 64, 67]]}
+  },
+  {
+    "id": "first-thaw",
+    "title": "First Thaw",
+    "artist": "Odd Harbour",
+    "length": "2:31",
+    "tags": ["warm", "hopeful", "strings", "rising"],
+    "cover": {"sym": 4, "k": 6.5, "key": "#ffa400", "rim": "#ff5f8f"},
+    "music": {"bpm": 76, "voice": "pad", "drums": "none", "chords": [[53, 60, 65, 69], [50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64]]}
+  },
+  {
+    "id": "run-the-ridge",
+    "title": "Run the Ridge",
+    "artist": "Northfold",
+    "length": "2:44",
+    "tags": ["energetic", "rising", "drums", "epic"],
+    "cover": {"sym": 5, "k": 11, "key": "#1fc94c", "rim": "#fff04a"},
+    "music": {"bpm": 122, "voice": "pluck", "drums": "full", "chords": [[50, 57, 62, 66], [47, 54, 59, 62], [43, 50, 55, 59], [45, 52, 57, 61]]}
+  },
+  {
+    "id": "glass-corridor",
+    "title": "Glass Corridor",
+    "artist": "Sable Unit",
+    "length": "3:40",
+    "tags": ["tense", "strings", "dark", "slow"],
+    "cover": {"sym": 4, "k": 10, "key": "#d3082c", "rim": "#c9d6ff"},
+    "music": {"bpm": 66, "voice": "pad", "drums": "none", "chords": [[45, 52, 60, 63], [44, 51, 59, 62], [41, 48, 56, 60], [40, 47, 56, 59]]}
+  },
+  {
+    "id": "paper-boats",
+    "title": "Paper Boats",
+    "artist": "Little Meridian",
+    "length": "3:12",
+    "tags": ["hopeful", "acoustic", "gentle", "piano"],
+    "cover": {"sym": 3, "k": 7.5, "key": "#2f9dff", "rim": "#ffb3c9"},
+    "music": {"bpm": 78, "voice": "keys", "drums": "none", "chords": [[55, 59, 62, 67], [52, 55, 59, 64], [48, 52, 55, 60], [50, 54, 57, 62]]}
+  },
+  {
+    "id": "kitchen-radio",
+    "title": "Kitchen Radio",
+    "artist": "Marlo Finch",
+    "length": "2:05",
+    "tags": ["warm", "acoustic", "playful", "ukulele"],
+    "cover": {"sym": 6, "k": 10, "key": "#ffcc00", "rim": "#ff3d2e"},
+    "music": {"bpm": 104, "voice": "pluck", "drums": "low", "chords": [[60, 64, 67, 72], [57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67]]}
+  },
+  {
+    "id": "last-train-out",
+    "title": "Last Train Out",
+    "artist": "Velvet Commute",
+    "length": "3:55",
+    "tags": ["night", "calm", "synth", "lonely"],
+    "cover": {"sym": 7, "k": 6, "key": "#5a35ff", "rim": "#ff9a5c"},
+    "music": {"bpm": 88, "voice": "pad", "drums": "low", "chords": [[49, 56, 61, 64], [45, 52, 57, 61], [52, 56, 59, 64], [47, 54, 59, 63]]}
+  },
+  {
+    "id": "tin-parade",
+    "title": "Tin Parade",
+    "artist": "Osk & Daughters",
+    "length": "1:58",
+    "tags": ["energetic", "drums", "playful", "brass"],
+    "cover": {"sym": 4, "k": 12, "key": "#ff3d14", "rim": "#ffe14a"},
+    "music": {"bpm": 118, "voice": "pulse", "drums": "full", "chords": [[48, 52, 55, 60], [48, 52, 55, 60], [53, 57, 60, 65], [55, 59, 62, 65]]}
+  },
+  {
+    "id": "afterword",
+    "title": "Afterword",
+    "artist": "Ines Vale",
+    "length": "3:33",
+    "tags": ["sad", "piano", "sparse", "slow"],
+    "cover": {"sym": 3, "k": 4, "key": "#8f9bb0", "rim": "#ffffff"},
+    "music": {"bpm": 56, "voice": "keys", "drums": "none", "chords": [[45, 52, 60, 64], [41, 48, 57, 60], [48, 55, 64, 67], [43, 50, 59, 62]]}
+  }
+]
