@@ -87,14 +87,14 @@ export function Search({ onRequest }: { onRequest: (title: string) => void }) {
 
       <div className={styles.stage} aria-busy={state.status === 'loading'}>
         {state.status === 'loading' && (
-          <div className={styles.grid} aria-hidden="true">
+          <div className={cx(styles.grid, ui.swipe)} aria-hidden="true">
             {[0, 1, 2, 3].map((i) => (
               <div key={i} className={styles.waiting} style={{ '--i': i } as CSSProperties} />
             ))}
           </div>
         )}
         {state.status === 'results' && (
-          <ul className={styles.grid}>
+          <ul className={cx(styles.grid, ui.swipe)}>
             {state.matches.map((match, i) => (
               <TrackCard key={match.track.id} {...match} order={i} onRequest={onRequest} />
             ))}

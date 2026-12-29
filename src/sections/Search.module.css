@@ -99,12 +99,25 @@
 }
 
 @media (max-width: 820px) {
-  .stage {
-    min-height: calc(120vw + 280px);
+  .under {
+    margin-bottom: 28px;
   }
 
-  .grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px 12px;
+  /* One line of suggestions, running off the edge */
+  .chips {
+    flex-wrap: nowrap;
+    width: calc(100% + var(--gut) * 2);
+    margin-inline: calc(var(--gut) * -1);
+    padding: 4px var(--gut);
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+
+  .chips button {
+    flex: none;
+  }
+
+  .stage {
+    min-height: calc(min(95vw, 425px) + 170px);
   }
 }

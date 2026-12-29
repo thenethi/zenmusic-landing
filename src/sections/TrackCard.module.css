@@ -57,3 +57,11 @@
   color: var(--black);
   font-weight: 600;
 }
+
+@media (max-width: 820px) {
+  .card p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
