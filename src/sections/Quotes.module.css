@@ -105,6 +105,15 @@
 }
 
 @media (max-width: 820px) {
+  .quotes {
+    min-height: 0;
+  }
+
+  /* One row is enough on a phone. */
+  .row + .row {
+    display: none;
+  }
+
   .quotes .vignette {
     background:
       linear-gradient(90deg, var(--black), transparent 9%, transparent 91%, var(--black)),

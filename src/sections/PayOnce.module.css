@@ -131,14 +131,20 @@
   }
 
   .owners {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .owners li {
-    min-height: 150px;
+    flex-direction: row;
+    align-items: center;
+    min-height: 96px;
   }
 
-  .owners li:first-child {
-    grid-column: 1 / -1;
+  .owners canvas {
+    object-fit: cover;
+  }
+
+  .shade {
+    background: rgb(0 0 0 / 0.5);
   }
 }

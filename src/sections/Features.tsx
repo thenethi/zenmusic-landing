@@ -4,6 +4,7 @@ import { Film } from '../components/Film';
 import { Icon } from '../components/Icon';
 import ui from '../components/ui.module.css';
 import { getTrack } from '../data/tracks';
+import { useOverflows } from '../hooks/use-overflows';
 import { useSeen } from '../hooks/use-seen';
 import { cx } from '../lib/cx';
 import styles from './Features.module.css';
@@ -33,10 +34,13 @@ function Signatures() {
 
 /** Every feature here is one Zen Music Group describes on its own site. */
 export function Features() {
+  const grid = useRef<HTMLDivElement>(null);
+  const swipes = useOverflows(grid);
+
   return (
     <section id="features" className={ui.dark} aria-labelledby="features-title">
       <h2 id="features-title">From brief to broadcast</h2>
-      <div className={styles.grid}>
+      <div ref={grid} className={cx(styles.grid, ui.swipe)} {...(swipes && { tabIndex: 0, role: 'region', 'aria-label': 'Features, scroll sideways' })}>
         <article className={cx(styles.tile, styles.big, styles.pictured)}>
           <Film clip="console" />
           <div className={styles.shade} />

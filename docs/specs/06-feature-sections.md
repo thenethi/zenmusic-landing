@@ -2,11 +2,11 @@
 
 ## From brief to broadcast
 
-Seven tiles: search with a scene, ownership, one thread, signatures, contract checks, no account needed, private briefs. Every feature is one Zen Music Group describes publicly. Sample terms are labelled as examples.
+Seven tiles: search with a scene, ownership, one thread, signatures, contract checks, no account needed, private briefs. Every feature is one Zen Music Group describes publicly. Sample terms are labelled as examples. On phones the tiles are one row to swipe, which takes keyboard focus only while it scrolls.
 
 ## Catalog
 
-"Seven decades of music. None made by AI." Seven cards hold the figures published on zenmusicgroup.com, checked December 2026 and credited in the footer: recordings, subgenres, artists, albums and releases, one-stop tracks, labels and publishers, and era. Numbers count up once when first seen. The HTML always holds the final number, and reduced motion shows it straight away. Label logos are not used, because we have no permission for them.
+"Seven decades of music. None made by AI." Seven cards hold the figures published on zenmusicgroup.com, checked December 2026 and credited in the footer: recordings, subgenres, artists, albums and releases, one-stop tracks, labels and publishers, and era. Numbers count up once when first seen. The HTML always holds the final number, and reduced motion shows it straight away. On phones the largest figure stays big and the rest become a plain list. Label logos are not used, because we have no permission for them.
 
 ## Two sides
 
@@ -17,11 +17,11 @@ Seven tiles: search with a scene, ownership, one thread, signatures, contract ch
 
 ## Pay once
 
-A slider from $1,000 to $20,000 in steps of $500. The fee splits 50 / 25 / 25 between a label and two publishers. The parts always add up to the fee. Labelled as an example.
+A slider from $1,000 to $20,000 in steps of $500. The fee splits 50 / 25 / 25 between a label and two publishers. The parts always add up to the fee. Labelled as an example. On phones each owner is one slim row.
 
 ## In their words
 
-Two rows of **placeholder** cards moving in opposite directions, with a vignette at the edges. They pause on hover and with a button. With reduced motion they stay still and scroll by hand. Replace each with a real, approved quote, or remove the section.
+Two rows of **placeholder** cards moving in opposite directions, with a vignette at the edges. Phones show one row. They pause on hover and with a button. With reduced motion they stay still and scroll by hand. Replace each with a real, approved quote, or remove the section.
 
 ## FAQ
 
