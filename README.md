@@ -39,7 +39,7 @@ More in [docs](docs/README.md): architecture, specs and the decision log.
 
 ## Time spent
 
-TODO: hours
+About 4 hours, on 29 December 2026, working with Claude Code. It planned, wrote and tested most of the code. I set the direction, reviewed each version and asked for changes.
 
 ## Tools and credits
 
