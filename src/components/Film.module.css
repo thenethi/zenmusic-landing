@@ -1,0 +1,30 @@
+.film {
+  position: absolute;
+  inset: 0;
+}
+
+.film img,
+.film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film video {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.film .started {
+  opacity: 1;
+}
+
+@media (min-width: 821px) {
+  .mirrored img,
+  .mirrored video {
+    transform: scaleX(-1);
+    object-position: 80% 50%;
+  }
+}
