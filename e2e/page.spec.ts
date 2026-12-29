@@ -26,6 +26,21 @@ for (const width of [360, 390, 820, 1000, 1440, 1920]) {
   });
 }
 
+for (const [width, height] of [[360, 640], [390, 844], [768, 1024], [1366, 640], [1920, 900]] as const) {
+  test(`the headline keeps to two lines, clear of the header, at ${width} x ${height}`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'sets its own sizes');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const header = await page.locator('header').boundingBox();
+    const title = await page.locator('h1').boundingBox();
+    const lineHeight = await page.locator('h1').evaluate((el) => parseFloat(getComputedStyle(el).lineHeight));
+    expect(title?.height ?? Infinity).toBeLessThan(lineHeight * 2.6);
+    expect(title?.y ?? 0).toBeGreaterThanOrEqual((header?.y ?? 0) + (header?.height ?? 0) - 8);
+  });
+}
+
 test('passes automated WCAG 2.1 AA checks', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
