@@ -97,3 +97,20 @@
     transform: none;
   }
 }
+
+/* Phones on their side. The whole card has to fit, or its name would never be seen. */
+@media (max-height: 600px) {
+  .slot {
+    top: calc(80px + var(--i) * 6px);
+  }
+
+  .card {
+    height: calc(100svh - 120px);
+    min-height: 240px;
+    padding: 20px 24px;
+  }
+
+  .body h3 {
+    font-size: clamp(2.25rem, 13svh, 4rem);
+  }
+}

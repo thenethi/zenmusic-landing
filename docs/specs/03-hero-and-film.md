@@ -18,6 +18,8 @@
 
 "How Zen Music Group works": five cards that stick under the header and pile up as you scroll, each covered card shrinking a little: desert, face, roofs, bridge, sunrise. Each has one word, one sentence and the typical time published on zenmusicgroup.com. A fully covered card stops its film. With reduced motion the cards still stack, but do not shrink.
 
+On a phone held sideways, the headline shrinks so the main button stays on the first screen, and each step card is sized to fit the screen under the header.
+
 ## Header
 
 A floating island, fixed at the top centre: name, four links and "Early access". Up to 820 px the links are hidden and it spans the screen.
