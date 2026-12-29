@@ -1,0 +1,28 @@
+.step {
+  position: sticky;
+  top: 0;
+}
+
+.step h3 {
+  font-size: var(--t-xxl);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.step p {
+  max-width: 24em;
+  margin-top: clamp(14px, 1.6vw, 26px);
+  font-size: clamp(1.25rem, 2.2vw, 2.125rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 820px) {
+  .step {
+    padding-bottom: 104px; /* room for the mini player */
+  }
+
+  .step h3 {
+    font-size: clamp(3.25rem, 17.4vw, 8rem);
+  }
+}
