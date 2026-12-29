@@ -6,7 +6,7 @@ Seven tiles: search with a scene, ownership, one thread, signatures, contract ch
 
 ## Catalog
 
-"100,000+ recordings. None made by AI.", with four figures: cleared tracks, artists, subgenres, and labels and publishers. Figures come from zenmusicgroup.com, checked December 2026, and are credited in the footer.
+"Seven decades of music. None made by AI." Seven cards hold the figures published on zenmusicgroup.com, checked December 2026 and credited in the footer: recordings, subgenres, artists, albums and releases, one-stop tracks, labels and publishers, and era. Numbers count up once when first seen. The HTML always holds the final number, and reduced motion shows it straight away. Label logos are not used, because we have no permission for them.
 
 ## Two sides
 
