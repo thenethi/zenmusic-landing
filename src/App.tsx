@@ -4,6 +4,7 @@ import { Catalog } from './sections/Catalog';
 import { EarlyAccess } from './sections/EarlyAccess';
 import { Faq } from './sections/Faq';
 import { Features } from './sections/Features';
+import { Footer } from './sections/Footer';
 import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
 import { HowItWorks } from './sections/HowItWorks';
@@ -46,6 +47,7 @@ export function App() {
         <Faq />
         <EarlyAccess role={role} trackTitle={trackTitle} onRole={setRole} />
       </main>
+      <Footer />
     </>
   );
 }
