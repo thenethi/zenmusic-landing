@@ -134,6 +134,14 @@
   }
 }
 
+@media (max-width: 359px) {
+  .button:not(.small) {
+    gap: 8px;
+    padding-left: 18px;
+    font-size: 0.875rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button,
   .button::before,
