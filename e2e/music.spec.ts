@@ -22,16 +22,6 @@ test('the mini player appears away from the hero and can pause', async ({ page }
   await expect(mini).toHaveCount(0);
 });
 
-test('stems switch off, and come back after leaving', async ({ page }) => {
-  const drums = page.getByRole('button', { name: 'Drums', exact: true });
-  await page.getByRole('button', { name: 'Play the song' }).click();
-  await expect(page.getByRole('button', { name: 'Pause the song' })).toBeVisible();
-  await drums.click();
-  await expect(drums).toHaveAttribute('aria-pressed', 'false');
-  await page.locator('#access').scrollIntoViewIfNeeded();
-  await expect(drums).toHaveAttribute('aria-pressed', 'true');
-});
-
 test('the license fee splits between the owners', async ({ page }) => {
   await page.getByRole('slider').focus();
   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');

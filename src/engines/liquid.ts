@@ -10,7 +10,7 @@ const VERTEX = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FRAGMENT = `
 precision highp float;
 uniform vec2 res, at, pointer;
-uniform float time, level, zoom, strip, sym, k, press;
+uniform float time, level, zoom, sym, k, press;
 uniform vec3 key, rim;
 
 // Waves meeting from several directions make a repeating pattern of cells.
@@ -30,7 +30,7 @@ float height(vec2 p) {
   float h = cells(p) * (.8 + .2 * sin(time * .7 - r * 2.));
   float d = length(p - pointer);
   h += press * .7 * cos(d * 17. - time * 5.) * exp(-d * 3.2);
-  return h * (1. + level * .9) * exp(-r * r * .1 * (1. - strip));
+  return h * (1. + level * .9) * exp(-r * r * .1);
 }
 
 void main() {
@@ -43,13 +43,13 @@ void main() {
 
   float toKey = dot(bounce.xy, vec2(.52, .85));
   float toRim = dot(bounce.xy, vec2(-.93, -.36));
-  float toStrip = dot(bounce.xy, vec2(.22, .97));
-  float falloff = exp(-dot(p, p) * .16 * (1. - strip) / (zoom * zoom));
+  float toWhite = dot(bounce.xy, vec2(.22, .97));
+  float falloff = exp(-dot(p, p) * .16 / (zoom * zoom));
 
   vec3 col = key * (.035 + .05 * h * h);
   col += key * smoothstep(.12, .98, toKey) * 1.55;
   col += rim * smoothstep(.34, .99, toRim) * 1.15;
-  col += mix(key, vec3(1.), .85) * exp(-pow((toStrip - .8) * 8., 2.)) * .95;
+  col += mix(key, vec3(1.), .85) * exp(-pow((toWhite - .8) * 8., 2.)) * .95;
   col += mix(rim, vec3(1.), .3) * exp(-pow((toRim - .72) * 13., 2.)) * .4;
   col *= (.35 + .9 * falloff) * (1. + level * .5);
   col = pow(col / (1. + col * .32), vec3(.92));
@@ -71,11 +71,9 @@ export interface Look {
   level: number;
   /** Above 1 shows more of the pattern. */
   zoom: number;
-  /** 1 lights a long strip evenly instead of fading from the centre. */
-  strip: 0 | 1;
 }
 
-const STILL: Look = { at: [0.5, 0.5], pointer: [9, 9], press: 0, time: 3, level: 0, zoom: 1, strip: 0 };
+const STILL: Look = { at: [0.5, 0.5], pointer: [9, 9], press: 0, time: 3, level: 0, zoom: 1 };
 
 const toRgb = (hex: string) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 1.5);
 
@@ -105,11 +103,11 @@ export function createLiquid(canvas: HTMLCanvasElement): Draw | null {
   gl.enableVertexAttribArray(corner);
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
 
-  const names = ['res', 'at', 'pointer', 'time', 'level', 'zoom', 'strip', 'sym', 'k', 'press', 'key', 'rim'] as const;
+  const names = ['res', 'at', 'pointer', 'time', 'level', 'zoom', 'sym', 'k', 'press', 'key', 'rim'] as const;
   const where = Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(program, n)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
 
   return ({ cover }, look) => {
-    const { at, pointer, press, time, level, zoom, strip } = { ...STILL, ...look };
+    const { at, pointer, press, time, level, zoom } = { ...STILL, ...look };
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(where.res, canvas.width, canvas.height);
     gl.uniform2fv(where.at, at);
@@ -118,7 +116,6 @@ export function createLiquid(canvas: HTMLCanvasElement): Draw | null {
     gl.uniform1f(where.time, time);
     gl.uniform1f(where.level, level);
     gl.uniform1f(where.zoom, zoom);
-    gl.uniform1f(where.strip, strip);
     gl.uniform1f(where.sym, cover.sym);
     gl.uniform1f(where.k, cover.k);
     gl.uniform3fv(where.key, toRgb(cover.key));

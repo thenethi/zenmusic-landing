@@ -6,9 +6,6 @@ import type { Track } from '../data/tracks';
  * keep a beat on their own.
  */
 
-export const LAYERS = ['melody', 'bass', 'drums'] as const;
-export type Layer = (typeof LAYERS)[number];
-
 const LOOKAHEAD = 0.2; // seconds of music scheduled in advance
 const TICK = 50; // milliseconds between scheduling passes
 const STEPS = 16; // steps in a bar
@@ -24,7 +21,6 @@ interface Room {
 interface Playing {
   music: Track['music'];
   out: GainNode;
-  layers: Record<Layer, { gain: GainNode; meter: AnalyserNode }>;
   timer: number;
   step: number;
   nextTime: number;
@@ -32,7 +28,6 @@ interface Playing {
 
 let room: Room | null = null;
 let playing: Playing | null = null;
-const muted: Record<Layer, boolean> = { melody: false, bass: false, drums: false };
 const samples = new Uint8Array(256);
 
 const toHz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
@@ -46,19 +41,14 @@ function makeNoise(ctx: AudioContext, seconds: number, shape: (x: number) => num
   return buffer;
 }
 
-function makeMeter(ctx: AudioContext) {
-  const meter = ctx.createAnalyser();
-  meter.fftSize = 512;
-  return meter;
-}
-
 function openRoom(): Room {
   const ctx = new AudioContext();
   const bus = ctx.createGain();
   const reverb = ctx.createConvolver();
   const wet = ctx.createGain();
   const limiter = ctx.createDynamicsCompressor();
-  const meter = makeMeter(ctx);
+  const meter = ctx.createAnalyser();
+  meter.fftSize = 512;
   reverb.buffer = makeNoise(ctx, 3.2, (x) => (1 - x) ** 3.2, 2);
   wet.gain.value = 0.55;
   bus.connect(limiter);
@@ -176,9 +166,9 @@ function schedule(ctx: AudioContext, instruments: Instruments, p: Playing) {
   while (p.nextTime < ctx.currentTime + LOOKAHEAD) {
     const i = p.step % STEPS;
     const chord = p.music.chords[Math.floor(p.step / STEPS) % p.music.chords.length] ?? [60];
-    playMelody(instruments, p.layers.melody.gain, p.music.voice, chord, i, p.nextTime, step);
-    playBass(instruments, p.layers.bass.gain, p.music.drums, chord, i, p.nextTime, step);
-    playDrums(instruments, p.layers.drums.gain, p.music.drums, i, p.nextTime);
+    playMelody(instruments, p.out, p.music.voice, chord, i, p.nextTime, step);
+    playBass(instruments, p.out, p.music.drums, chord, i, p.nextTime, step);
+    playDrums(instruments, p.out, p.music.drums, i, p.nextTime);
     p.step++;
     p.nextTime += step;
   }
@@ -195,18 +185,9 @@ export function startTrack(track: Track) {
   out.gain.value = 0.8;
   out.connect(bus);
 
-  const makeLayer = (layer: Layer) => {
-    const gain = ctx.createGain();
-    const meter = makeMeter(ctx);
-    gain.gain.value = muted[layer] ? 0 : 1;
-    gain.connect(meter).connect(out);
-    return { gain, meter };
-  };
-
   const current: Playing = {
     music: track.music,
     out,
-    layers: { melody: makeLayer('melody'), bass: makeLayer('bass'), drums: makeLayer('drums') },
     timer: 0,
     step: 0,
     nextTime: ctx.currentTime + 0.08,
@@ -227,16 +208,10 @@ export function stopTrack() {
   playing = null;
 }
 
-export function muteLayer(layer: Layer, on: boolean) {
-  muted[layer] = on;
-  if (playing && room) playing.layers[layer].gain.gain.setTargetAtTime(on ? 0 : 1, room.ctx.currentTime, 0.03);
-}
-
-/** Loudness right now, from 0 to 1, for the whole track or one layer. */
-export function getLevel(layer?: Layer): number {
+/** Loudness right now, from 0 to 1. */
+export function getLevel(): number {
   if (!playing || !room) return 0;
-  const meter = layer ? playing.layers[layer].meter : room.meter;
-  meter.getByteTimeDomainData(samples);
+  room.meter.getByteTimeDomainData(samples);
   let peak = 0;
   for (const sample of samples) peak = Math.max(peak, Math.abs(sample - 128));
   return Math.min(1, peak / 60);

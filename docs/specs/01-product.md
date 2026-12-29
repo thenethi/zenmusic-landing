@@ -24,10 +24,10 @@
 5. Catalog
 6. Two sides: buyers and rights holders
 7. Pay once
-8. Take the song apart: stems
-9. In their words: placeholder quotes
-10. FAQ
-11. Early access
+8. In their words: placeholder quotes
+9. FAQ
+10. Early access
+11. Footer: links, credits and the name with film inside
 
 ## Out of scope
 

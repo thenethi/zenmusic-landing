@@ -4,13 +4,13 @@
 
 - Generated live with Web Audio from chords, tempo and a voice in `tracks.json`. There are no audio files.
 - Never starts without a press.
-- Three layers: melody, bass, drums. Each can be muted alone.
+- Three parts play together: melody, bass, drums.
 - Changing track fades the old one instead of cutting it.
 
 ## Player
 
 - One track at a time, across the whole page. Every play button shows the same state.
-- The mini player appears while music plays and the hero and stems are off screen, because both have their own controls.
+- The mini player appears while music plays and the hero is off screen, because the hero has its own controls.
 
 ## Liquid
 
