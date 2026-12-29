@@ -50,3 +50,23 @@
 .dark .note {
   color: var(--ash);
 }
+
+/* On phones a grid becomes one row to swipe. The next card peeks in, to show there is more. */
+@media (max-width: 820px) {
+  .swipe.swipe {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-inline: calc(var(--gut) * -1);
+    padding: 4px var(--gut);
+    overflow: auto hidden;
+    scroll-padding-inline: var(--gut);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .swipe.swipe > * {
+    flex: 0 0 min(76vw, 340px);
+    scroll-snap-align: start;
+  }
+}

@@ -28,7 +28,13 @@ One component, `Button`: a pill with an arrow in a disc. On hover the disc grows
 
 ## Breakpoint
 
-One, at 820 px. Everything between is fluid.
+One main one, at 820 px. Everything between is fluid.
+
+## Phones
+
+- One idea on screen at a time, with wider sides and more space between sections.
+- A grid of cards becomes one row to swipe, with the next card peeking in. Never two small columns.
+- Keep what helps someone decide. Hide what only repeats or decorates.
 
 ## Motion
 

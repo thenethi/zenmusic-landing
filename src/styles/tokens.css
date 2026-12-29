@@ -46,3 +46,12 @@
   --fast: 0.25s;
   --slow: 0.9s;
 }
+
+/* Phones get more air around everything. */
+@media (max-width: 820px) {
+  :root {
+    --gut: clamp(20px, 6vw, 40px);
+    --gap: 112px;
+    --s6: 44px;
+  }
+}
