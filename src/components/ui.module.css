@@ -1,0 +1,75 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 0 30px;
+  border-radius: var(--r-full);
+  background: var(--white);
+  color: var(--black);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.4s var(--ease);
+}
+
+.button:hover {
+  transform: scale(1.04);
+}
+
+.onLight {
+  background: var(--black);
+  color: var(--white);
+}
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.round {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-full);
+  transition: transform 0.4s var(--ease);
+}
+
+.round:hover {
+  transform: scale(1.08);
+}
+
+.solid {
+  background: var(--white);
+  color: var(--black);
+}
+
+.paper,
+.dark {
+  position: relative;
+  padding: var(--gap) var(--gut);
+}
+
+.paper {
+  background: var(--white);
+  color: var(--black);
+}
+
+.dark {
+  background: var(--black);
+}
+
+.note {
+  margin-top: var(--s2);
+  font-size: var(--t-s);
+  color: var(--grey);
+}
+
+.dark .note {
+  color: var(--ash);
+}
