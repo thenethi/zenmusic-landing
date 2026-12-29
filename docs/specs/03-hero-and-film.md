@@ -16,7 +16,15 @@
 
 ## How it works
 
-Five full-screen shots that slide over each other: desert, face, console, bridge, sunrise. Each has one word and one sentence.
+"How Zen Music Group works": five cards that stick under the header and pile up as you scroll, each covered card shrinking a little: desert, face, roofs, bridge, sunrise. Each has one word, one sentence and the typical time published on zenmusicgroup.com. A fully covered card stops its film. With reduced motion the cards still stack, but do not shrink.
+
+## Header
+
+A floating island, fixed at the top centre: name, four links and "Early access". Up to 820 px the links are hidden and it spans the screen.
+
+## Footer name
+
+"Zen Music Group" across the full width with film playing inside the letters. White letters on black are multiplied over the clip, so no canvas or script is involved. It is one line on wide screens and three on phones, and hidden from screen readers because the header already says it.
 
 ## Film rules
 

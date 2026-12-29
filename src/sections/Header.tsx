@@ -7,12 +7,18 @@ export function Header() {
         Skip to content
       </a>
       <header className={styles.header}>
-        <span className={styles.brand}>ZenMusic</span>
-        <nav aria-label="Main">
+        <a className={styles.brand} href="#main">
+          Zen Music Group
+        </a>
+        <nav className={styles.links} aria-label="Main">
           <a href="#how">How it works</a>
           <a href="#search">Search</a>
-          <a href="#access">Early access</a>
+          <a href="#catalog">Catalog</a>
+          <a href="#faq">FAQ</a>
         </nav>
+        <a className={styles.action} href="#access">
+          Early access
+        </a>
       </header>
     </>
   );
