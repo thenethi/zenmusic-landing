@@ -34,6 +34,7 @@
 | JavaScript, compressed | 86 kB, plus 7 kB for Lenis and 7 kB for the globe, both loaded late |
 | Browser tests, Chromium at phone and desktop size | All pass |
 | Browser tests in GitHub Actions, Firefox and WebKit at desktop size | All pass. Film playback is not covered there |
+| Every screen viewed at 320, 390, 768 and 844 px (on its side), touch emulation in Chromium | Four layout faults found, fixed and covered by tests |
 | axe, phone and desktop | No violations |
 
 Not yet done: a real iPhone, a real Android phone, and a screen reader.

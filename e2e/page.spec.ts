@@ -17,7 +17,7 @@ test('loads without errors, including hydration', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
-for (const width of [360, 390, 820, 1000, 1440, 1920]) {
+for (const width of [320, 360, 390, 844, 820, 1000, 1440, 1920]) {
   test(`no sideways scroll at ${width} px`, async ({ page }, info) => {
     test.skip(info.project.name === 'phone', 'sets its own sizes');
     await page.setViewportSize({ width, height: 800 });
@@ -172,3 +172,57 @@ test('the last button leads to the form', async ({ page }) => {
   await expect(page).toHaveURL(/#access$/);
   await expect(page.locator('#access')).toBeInViewport();
 });
+
+for (const [width, height] of [[667, 375], [844, 390], [932, 430]] as const) {
+  test(`a phone on its side shows the main button and whole step cards at ${width} x ${height}`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'sets its own sizes');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const header = await page.locator('header').boundingBox();
+    const title = await page.locator('h1').boundingBox();
+    expect(title?.y ?? 0).toBeGreaterThanOrEqual((header?.y ?? 0) + (header?.height ?? 0) - 8);
+    await expect(page.locator('main a[href="#access"]').first()).toBeInViewport({ ratio: 1 });
+    // The lowest card in the pile has the least room.
+    const last = page.locator('#how ol > li').last();
+    const room = await last.evaluate((el) => innerHeight - parseFloat(getComputedStyle(el).top) - el.getBoundingClientRect().height);
+    expect(room).toBeGreaterThanOrEqual(0);
+    const clear = await page.locator('#how ol > li').evaluateAll((all) => all.every((li) => {
+      const time = li.querySelector('span')?.getBoundingClientRect();
+      const name = li.querySelector('h3')?.getBoundingClientRect();
+      return !!time && !!name && name.top >= li.getBoundingClientRect().top && (name.top >= time.bottom || name.right <= time.left);
+    }));
+    expect(clear).toBe(true);
+  });
+}
+
+for (const width of [320, 390, 768]) {
+  test(`buttons and figures fit their boxes at ${width} px`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'sets its own sizes');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const problems = await page.evaluate(() => {
+      const found: string[] = [];
+      for (const button of document.querySelectorAll<HTMLElement>('main a[href="#access"], #access form button')) {
+        const parent = button.parentElement?.getBoundingClientRect();
+        if (button.scrollWidth > button.clientWidth + 1) found.push(`text cut: ${button.innerText}`);
+        if (parent && button.getBoundingClientRect().right > parent.right + 1) found.push(`too wide: ${button.innerText}`);
+      }
+      const cards = [...document.querySelectorAll<HTMLElement>('#catalog dl > div')];
+      for (const card of cards) if (card.scrollWidth > card.clientWidth) found.push(`figure cut: ${card.innerText}`);
+      // Every row reaches the right edge, so there is no hole in the grid.
+      const right = Math.max(...cards.map((c) => c.getBoundingClientRect().right));
+      const rows = new Map<number, number>();
+      for (const c of cards) {
+        const box = c.getBoundingClientRect();
+        rows.set(Math.round(box.top), Math.max(rows.get(Math.round(box.top)) ?? 0, box.right));
+      }
+      for (const end of rows.values()) if (right - end > 1) found.push('hole in the figures');
+      return found;
+    });
+    expect(problems).toEqual([]);
+  });
+}
