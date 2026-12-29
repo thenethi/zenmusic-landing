@@ -27,10 +27,11 @@
 | Lighthouse mobile, three runs | Performance 96, 98, 98. Accessibility 100. Best practices 100. SEO 100 in the last two runs, 91 before `robots.txt` was added |
 | Lighthouse mobile after the typeface change, two runs | Performance 93, 96. The other three 100 |
 | Lighthouse mobile after the header, card stack, footer and Montserrat changes, two runs | Performance 97, 98. The other three 100 |
+| Lighthouse mobile after the button, figures and globe changes, two runs | Performance 98, 98. The other three 100 |
 | Lighthouse desktop, one run, before those changes | 100 in all four |
 | Largest contentful paint, mobile | 0.8 s |
 | Layout shift | 0 |
-| JavaScript, compressed | 85 kB, plus 7 kB for Lenis after load |
+| JavaScript, compressed | 86 kB, plus 7 kB for Lenis and 7 kB for the globe, both loaded late |
 | Browser tests, Chromium at phone and desktop size | All pass |
 | Browser tests in GitHub Actions, Firefox and WebKit at desktop size | All pass. Film playback is not covered there |
 | axe, phone and desktop | No violations |
