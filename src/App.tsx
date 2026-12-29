@@ -13,6 +13,7 @@ import { PayOnce } from './sections/PayOnce';
 import { Quotes } from './sections/Quotes';
 import { Search } from './sections/Search';
 import { Sides } from './sections/Sides';
+import { useSmoothScroll } from './hooks/use-smooth-scroll';
 import { watchPageReady } from './state/page-ready';
 
 export function App() {
@@ -30,6 +31,7 @@ export function App() {
   };
 
   useEffect(watchPageReady, []);
+  useSmoothScroll();
 
   return (
     <>

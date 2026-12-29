@@ -4,8 +4,8 @@
 
 | Goal | What it means for the design |
 | --- | --- |
-| Show the product, not describe it | Search, music, fee splitting and stems all work on the page |
-| Fast on a phone | HTML is prerendered, film loads late, the only runtime dependency is React |
+| Show the product, not describe it | Search, music, and fee splitting all work on the page |
+| Fast on a phone | HTML is prerendered, film loads late, the only runtime dependencies are React and Lenis (smooth wheel scrolling, loaded late) |
 | Usable by everyone | WCAG 2.1 AA, keyboard access, a calm version for reduced motion |
 | Easy to explain | Few layers, plain CSS, no state library |
 | No backend | Network calls are simulated behind an interface that a real API can replace |
@@ -79,7 +79,7 @@ Server and first client render must match. Anything that depends on the device (
 
 | State | Lives in | Why there |
 | --- | --- | --- |
-| Current track, playing or not | `state/player` | The hero, search results, stems and mini player all show it |
+| Current track, playing or not | `state/player` | The hero, search results and mini player all show it |
 | Film on or off, reduced motion | `state/motion` | Every film and canvas obeys it |
 | Role and track chosen before signing up | `App` | Search and the two sides pass it to the form |
 | Search text and result | `Search` | Nobody else needs it |
