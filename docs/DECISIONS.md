@@ -1,0 +1,13 @@
+# Decisions
+
+| # | Decision | Why | Cost |
+| --- | --- | --- | --- |
+| 1 | Vite and React, prerendered at build time | The brief asks for React. Prerendering paints the headline before any script runs | A small prerender script, and care with hydration |
+| 2 | CSS Modules with custom properties, no Tailwind | The page is mostly one-off layouts. Tokens stay readable in one file | More CSS to write by hand |
+| 3 | No state library | Two small stores are enough | We maintain about 60 lines ourselves |
+| 4 | Music is generated in the browser | No rights questions, tiny download, and separate stems for free | It is a sketch of a track, not a recording |
+| 5 | Film from *Tears of Steel* and *Sintel* | Real cinema, licensed for reuse under CC BY 3.0 | The credit must stay visible, and clips are the heaviest files |
+| 6 | Cover art drawn with a shader | Every track gets its own picture, and it can move with the sound | Needs WebGL. Falls back to a dark panel |
+| 7 | Simulated services with the same shape as real ones | Loading and error states behave honestly, and an API can replace them | A short artificial delay |
+| 8 | Placeholder quotes that say so | We have no approved customer quotes and will not invent any | The section persuades nobody until real ones arrive |
+| 9 | Catalog figures are quoted with a source and date | They are real, but they change | Must be checked before each release |
