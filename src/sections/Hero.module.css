@@ -171,10 +171,57 @@
     width: 100%;
   }
 
+  /* Song on the left, video on the right. Scenes still change on their own. */
+  .extras {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .ticks,
+  .next {
+    display: none;
+  }
+
+  .player {
+    gap: 10px;
+    width: auto;
+    min-width: 0;
+  }
+
+  .name {
+    min-width: 0;
+  }
+
+  .name b,
+  .name span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .player canvas,
   .player img {
-    width: 60px;
-    height: 60px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .name b {
+    font-size: 1rem;
+  }
+
+  .still {
+    flex: none;
+    margin: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .player canvas,
+  .player img {
+    display: none;
   }
 }
 

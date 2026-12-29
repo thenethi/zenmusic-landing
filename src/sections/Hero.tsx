@@ -96,7 +96,7 @@ export function Hero() {
           <p>Find music for film, TV, ads and games, and license it from the people who own it.</p>
           <Button href="#access">Request early access</Button>
         </div>
-        <div>
+        <div className={styles.extras}>
           <div className={cx(styles.ticks, auto && styles.auto)} role="group" aria-label="Scenes">
             {SCENES.map((scene, i) => (
               <button key={scene.clip} type="button" aria-pressed={i === index} aria-label={`Scene ${i + 1}, ${scene.track.title}`} onClick={() => cutTo(i)}>
@@ -111,7 +111,7 @@ export function Hero() {
               <span>{track.artist}</span>
             </div>
             <PlayButton track={track} />
-            <button type="button" className={ui.round} aria-label="Next scene" onClick={() => cutTo(index + 1)}>
+            <button type="button" className={cx(ui.round, styles.next)} aria-label="Next scene" onClick={() => cutTo(index + 1)}>
               <Icon name="next" />
             </button>
           </div>

@@ -14,6 +14,8 @@
 | city | Glass Corridor |
 | workshop | Porchlight |
 
+On phones the scene buttons are hidden, and scenes still change on their own. The song and "Pause video" share one line. Up to 400 px the small cover is hidden too.
+
 ## How it works
 
 "How Zen Music Group works": five cards that stick under the header and pile up as you scroll, each covered card shrinking a little: desert, face, roofs, bridge, sunrise. Each has one word, one sentence and the typical time published on zenmusicgroup.com. A fully covered card stops its film. With reduced motion the cards still stack, but do not shrink.
