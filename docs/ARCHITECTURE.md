@@ -5,7 +5,7 @@
 | Goal | What it means for the design |
 | --- | --- |
 | Show the product, not describe it | Search, music, and fee splitting all work on the page |
-| Fast on a phone | HTML is prerendered, film loads late, the only runtime dependencies are React and Lenis (smooth wheel scrolling, loaded late) |
+| Fast on a phone | HTML is prerendered, film loads late, the only runtime dependencies are React, Lenis (smooth wheel scrolling) and cobe (the globe). The last two load late |
 | Usable by everyone | WCAG 2.1 AA, keyboard access, a calm version for reduced motion |
 | Easy to explain | Few layers, plain CSS, no state library |
 | No backend | Network calls are simulated behind an interface that a real API can replace |

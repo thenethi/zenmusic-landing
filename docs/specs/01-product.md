@@ -25,9 +25,10 @@
 6. Two sides: buyers and rights holders
 7. Pay once
 8. In their words: placeholder quotes
-9. FAQ
-10. Early access
-11. Footer: links, credits and the name with film inside
+9. Early access form
+10. FAQ
+11. Globe: one last call to action
+12. Footer: links, credits and the name with film inside
 
 ## Out of scope
 

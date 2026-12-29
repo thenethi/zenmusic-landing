@@ -47,5 +47,6 @@ TODO: hours
 - React, Vite, TypeScript, Vitest, Playwright, axe, ESLint.
 - Film: *Tears of Steel* and *Sintel*, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), trimmed, cropped and mirrored.
 - Typeface: Montserrat from Google Fonts, SIL Open Font License 1.1, served from this site.
+- Globe: [cobe](https://github.com/shuding/cobe), MIT.
 - Smooth wheel scrolling: [Lenis](https://github.com/darkroomengineering/lenis), MIT.
 - Music is generated in the browser. Tracks and artists are made up.

@@ -26,3 +26,7 @@ Two rows of **placeholder** cards moving in opposite directions, with a vignette
 ## FAQ
 
 Five questions. Collapsed on phones. The first is open on wide screens.
+
+## Globe
+
+The last call to action, just above the footer. A white dotted globe turns once every 40 seconds beside one headline, one sentence and the main button, which leads back to the form. It loads only when close to the screen, rests when off screen, and stands still with reduced motion or "Pause video". The cities and routes on it are decoration, so they carry no labels.

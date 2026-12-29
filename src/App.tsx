@@ -5,6 +5,7 @@ import { EarlyAccess } from './sections/EarlyAccess';
 import { Faq } from './sections/Faq';
 import { Features } from './sections/Features';
 import { Footer } from './sections/Footer';
+import { GlobeCta } from './sections/GlobeCta';
 import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
 import { HowItWorks } from './sections/HowItWorks';
@@ -17,7 +18,7 @@ import { useSmoothScroll } from './hooks/use-smooth-scroll';
 import { watchPageReady } from './state/page-ready';
 
 export function App() {
-  // Search and the audience panels fill in part of the form at the bottom.
+  // Search and the audience panels fill in part of the form further down.
   const [role, setRole] = useState<Role | null>(null);
   const [trackTitle, setTrackTitle] = useState<string | null>(null);
 
@@ -45,8 +46,9 @@ export function App() {
         <Sides onChoose={chooseRole} />
         <PayOnce />
         <Quotes />
-        <Faq />
         <EarlyAccess role={role} trackTitle={trackTitle} onRole={setRole} />
+        <Faq />
+        <GlobeCta />
       </main>
       <Footer />
       <MiniPlayer />

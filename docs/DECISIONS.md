@@ -13,3 +13,4 @@
 | 9 | Catalog figures are quoted with a source and date | They are real, but they change | Must be checked before each release |
 | 10 | Lenis for wheel scrolling | Eases scrolling while keeping the real scrollbar, sticky cards and anchors | 7 kB compressed, loaded after the page is ready. Skipped on touch and reduced motion |
 | 11 | Film inside the footer name uses a blend mode | Real text and a normal video, no canvas | Needs a pure black footer |
+| 12 | cobe draws the globe | A dotted globe needs map data and careful shading. It is small and has no dependencies | 7 kB compressed, fetched only near the end of the page |
