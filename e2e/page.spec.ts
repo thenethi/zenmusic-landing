@@ -70,3 +70,68 @@ test('questions start closed on phones', async ({ page }, info) => {
   await page.goto('/');
   await expect(page.locator('details[open]')).toHaveCount(info.project.name === 'phone' ? 0 : 1);
 });
+
+for (const width of [360, 821, 1000, 1440]) {
+  test(`the header island fits at ${width} px and stays while scrolling`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'sets its own sizes');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => window.scrollTo(0, 3000));
+    const inside = await page.locator('header').evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const last = el.lastElementChild?.getBoundingClientRect();
+      return box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.top < 40 && !!last && last.right <= box.right;
+    });
+    expect(inside).toBe(true);
+  });
+}
+
+test('step cards pile up under the header', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('#how ol > li');
+  await expect(cards).toHaveCount(5);
+  await cards.nth(2).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + innerHeight * 0.4, behavior: 'instant' }));
+  const covered = () => cards.first().evaluate((el) => Number(getComputedStyle(el).getPropertyValue('--covered')));
+  await expect.poll(covered).toBeGreaterThan(0.9);
+  const tops = await cards.evaluateAll((all) => all.slice(0, 3).map((el) => el.getBoundingClientRect().top));
+  expect(tops[0]).toBeGreaterThan(60);
+  expect(tops[1]).toBeGreaterThan(tops[0] ?? 0);
+  expect(tops[2]).toBeGreaterThan(tops[1] ?? 0);
+  expect(tops[2]).toBeLessThan(140);
+});
+
+test('links glide to their section', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'the links are hidden on phones');
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'FAQ' }).click();
+  await expect.poll(() => page.locator('#faq').evaluate((el) => Math.abs(Math.round(el.getBoundingClientRect().top)))).toBeLessThan(5);
+});
+
+test('the skip link moves focus to the content', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'keyboard only');
+  await page.goto('/');
+  await page.waitForTimeout(800);
+  await page.getByRole('link', { name: 'Skip to content' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+});
+
+test('film plays inside the footer name', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect.poll(() => page.locator('footer video').evaluate((v) => (v as HTMLVideoElement).currentTime), { timeout: 10000 }).toBeGreaterThan(0);
+});
+
+test('the mouse wheel eases, unless motion is reduced', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'touch keeps native scrolling');
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/lenis/);
+  await page.mouse.wheel(0, 600);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await page.waitForTimeout(800);
+  await expect(page.locator('html')).not.toHaveClass(/lenis/);
+});
