@@ -71,15 +71,20 @@
     gap: 8px;
   }
 
-  .facts div,
-  .facts div:nth-last-child(-n + 2) {
+  .facts div {
     grid-column: span 6;
     min-height: 168px;
   }
 
+  /* One wide, four in pairs, two wide. No gaps. */
   .facts div:first-child,
-  .facts div:last-child {
+  .facts div:nth-last-child(-n + 2) {
     grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .facts .value {
+    font-size: clamp(1.5rem, 8vw, 3.25rem);
   }
 
   .facts div:first-child .value {
