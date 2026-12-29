@@ -5,6 +5,7 @@ import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
 import { HowItWorks } from './sections/HowItWorks';
 import { PayOnce } from './sections/PayOnce';
+import { Quotes } from './sections/Quotes';
 import { Search } from './sections/Search';
 import { Sides } from './sections/Sides';
 import { Stems } from './sections/Stems';
@@ -25,6 +26,7 @@ export function App() {
         <Sides onChoose={() => undefined} />
         <PayOnce />
         <Stems />
+        <Quotes />
       </main>
     </>
   );
