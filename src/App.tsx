@@ -5,6 +5,7 @@ import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
 import { HowItWorks } from './sections/HowItWorks';
 import { Search } from './sections/Search';
+import { Sides } from './sections/Sides';
 import { watchPageReady } from './state/page-ready';
 
 export function App() {
@@ -19,6 +20,7 @@ export function App() {
         <Search onRequest={() => undefined} />
         <Features />
         <Catalog />
+        <Sides onChoose={() => undefined} />
       </main>
     </>
   );
