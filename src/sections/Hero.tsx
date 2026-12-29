@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '../components/Button';
 import { Cover } from '../components/Cover';
 import { Film } from '../components/Film';
 import { Icon } from '../components/Icon';
@@ -93,9 +94,7 @@ export function Hero() {
       <div className={styles.foot}>
         <div className={styles.say}>
           <p>Find music for film, TV, ads and games, and license it from the people who own it.</p>
-          <a className={ui.button} href="#access">
-            Request early access
-          </a>
+          <Button href="#access">Request early access</Button>
         </div>
         <div>
           <div className={cx(styles.ticks, auto && styles.auto)} role="group" aria-label="Scenes">

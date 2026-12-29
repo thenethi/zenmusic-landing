@@ -1,3 +1,4 @@
+import { Button } from '../components/Button';
 import styles from './Header.module.css';
 
 export function Header() {
@@ -16,9 +17,9 @@ export function Header() {
           <a href="#catalog">Catalog</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <a className={styles.action} href="#access">
+        <Button small href="#access">
           Early access
-        </a>
+        </Button>
       </header>
     </>
   );

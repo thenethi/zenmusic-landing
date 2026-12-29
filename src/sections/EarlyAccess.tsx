@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react';
+import { Button } from '../components/Button';
 import { Film } from '../components/Film';
 import { Shot } from '../components/Shot';
-import ui from '../components/ui.module.css';
-import { cx } from '../lib/cx';
 import { FIELD_ORDER, validateAccess, type AccessErrors, type Role } from '../lib/validate-access';
 import { requestAccess } from '../services/request-access';
 import styles from './EarlyAccess.module.css';
@@ -113,9 +112,9 @@ export function EarlyAccess({ role, trackTitle, onRole }: Props) {
             ))}
             <div>
               {/* aria-disabled keeps keyboard focus on the button while it sends */}
-              <button className={cx(ui.button, ui.onLight)} style={{ width: '100%' }} aria-disabled={status === 'sending'}>
+              <Button onLight wide aria-disabled={status === 'sending'}>
                 {status === 'sending' ? 'Sending' : 'Request early access'}
-              </button>
+              </Button>
               <p className={styles.error} role="alert">
                 {status === 'failed' && 'That didn’t go through. Your details are still here, so please try again.'}
               </p>

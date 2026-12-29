@@ -22,6 +22,10 @@ Track colours (`key`, `rim`) belong to the track, so they live in `tracks.json`.
 
 Montserrat from Google Fonts, one variable file served from this site so no visitor data goes to Google. Headlines are 700 with tight tracking, text is 400 to 600, and the footer name is 800. Body text is never below 15 px.
 
+## Main button
+
+One component, `Button`: a pill with an arrow in a disc. On hover the disc grows until it fills the pill, the text inverts, and one arrow leaves as the next arrives. White on film and dark, black on white, and a smaller size for the header. Phones show the header size without its disc.
+
 ## Breakpoint
 
 One, at 820 px. Everything between is fluid.

@@ -20,7 +20,8 @@
   backdrop-filter: blur(18px) saturate(1.5);
 }
 
-.header a {
+.brand,
+.links a {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -30,7 +31,7 @@
   text-decoration: none;
 }
 
-.header .brand {
+.brand {
   font-size: 1.0625rem;
   font-weight: var(--heavy);
   letter-spacing: -0.04em;
@@ -44,14 +45,6 @@
 .links a:hover {
   text-decoration: underline;
   text-underline-offset: 6px;
-}
-
-.header .action {
-  padding: 0 20px;
-  border-radius: var(--r-full);
-  background: var(--white);
-  color: var(--black);
-  font-weight: 600;
 }
 
 .skip {

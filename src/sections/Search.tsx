@@ -1,4 +1,5 @@
 import { useRef, useState, type CSSProperties } from 'react';
+import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
 import ui from '../components/ui.module.css';
 import { tracks } from '../data/tracks';
@@ -109,9 +110,9 @@ export function Search({ onRequest }: { onRequest: (title: string) => void }) {
           <div className={styles.message}>
             <h3>The search didn’t go through</h3>
             <p>Try again, or pick one of the suggestions above.</p>
-            <button type="button" className={cx(ui.button, ui.onLight)} onClick={() => void run(text)}>
+            <Button type="button" onLight onClick={() => void run(text)}>
               Try again
-            </button>
+            </Button>
           </div>
         )}
       </div>
