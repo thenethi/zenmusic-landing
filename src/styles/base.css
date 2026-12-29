@@ -115,3 +115,8 @@ button {
     transition: none !important;
   }
 }
+
+/* No single word left alone on the last line. */
+p {
+  text-wrap: pretty;
+}
