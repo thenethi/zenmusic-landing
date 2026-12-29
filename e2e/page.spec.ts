@@ -226,3 +226,39 @@ for (const width of [320, 390, 768]) {
     expect(problems).toEqual([]);
   });
 }
+
+test('the first reply is enough to draw the page', async ({ page }) => {
+  const sheets: string[] = [];
+  page.on('request', (request) => request.resourceType() === 'stylesheet' && sheets.push(request.url()));
+  await page.goto('/');
+  expect(sheets).toEqual([]);
+  await expect(page.locator('h1')).toHaveCSS('font-weight', '700');
+});
+
+test('opening the page compiles no shader, and covers still draw further down', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'needs WebGL in the test machine');
+  await page.addInitScript(() => {
+    const proto = WebGLRenderingContext.prototype;
+    const { linkProgram } = proto;
+    Object.assign(window, { links: 0 });
+    proto.linkProgram = function (program) {
+      (window as unknown as { links: number }).links++;
+      linkProgram.call(this, program);
+    };
+  });
+  await page.goto('/');
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => (window as unknown as { links: number }).links)).toBe(0);
+  const cover = page.locator('#search canvas').first();
+  await cover.scrollIntoViewIfNeeded();
+  await expect.poll(() => cover.evaluate((el) => (el as HTMLCanvasElement).getContext('2d')?.getImageData(240, 300, 1, 1).data[3])).toBe(255);
+});
+
+test('the hero cover is a picture until music plays', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'needs WebGL in the test machine');
+  await page.goto('/');
+  const hero = page.getByRole('region', { name: 'Introduction' });
+  await expect(hero.locator('img[src*="/covers/"]')).toBeVisible();
+  await page.getByRole('button', { name: 'Play Neon Laundry' }).click();
+  await expect.poll(() => hero.locator('canvas').evaluate((el) => (el as HTMLCanvasElement).getContext('2d')?.getImageData(76, 76, 1, 1).data[3])).toBe(255);
+});
