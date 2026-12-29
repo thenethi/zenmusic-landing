@@ -135,3 +135,40 @@ test('the mouse wheel eases, unless motion is reduced', async ({ page }, info) =
   await page.waitForTimeout(800);
   await expect(page.locator('html')).not.toHaveClass(/lenis/);
 });
+
+test('the catalog shows all seven figures, and counting ends on the real number', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('#catalog dl > div');
+  await expect(cards).toHaveCount(7);
+  await cards.first().scrollIntoViewIfNeeded();
+  await expect(cards.first()).toContainText('100,000+');
+  for (const [i, value] of ['1,000+', '10,000+', '11,000+', '60,000+', '20+', '1956 to 2026'].entries()) {
+    await cards.nth(i + 1).scrollIntoViewIfNeeded();
+    await expect(cards.nth(i + 1)).toContainText(value);
+  }
+});
+
+test('the globe turns, and stops with the video', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'needs WebGL in the test machine');
+  await page.goto('/');
+  const card = page.locator('#start > div');
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.locator('canvas')).toBeVisible();
+  await page.waitForTimeout(2000);
+  const first = await card.screenshot();
+  await page.waitForTimeout(800);
+  expect((await card.screenshot()).equals(first)).toBe(false);
+
+  await page.getByRole('button', { name: 'Pause video' }).evaluate((el) => (el as HTMLElement).click());
+  await page.waitForTimeout(2000);
+  const still = await card.screenshot();
+  await page.waitForTimeout(800);
+  expect((await card.screenshot()).equals(still)).toBe(true);
+});
+
+test('the last button leads to the form', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#start').getByRole('link', { name: 'Request early access' }).click();
+  await expect(page).toHaveURL(/#access$/);
+  await expect(page.locator('#access')).toBeInViewport();
+});
