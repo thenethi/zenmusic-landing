@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
 import { HowItWorks } from './sections/HowItWorks';
+import { Search } from './sections/Search';
 import { watchPageReady } from './state/page-ready';
 
 export function App() {
@@ -13,6 +14,7 @@ export function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <HowItWorks />
+        <Search onRequest={() => undefined} />
       </main>
     </>
   );

@@ -1,0 +1,59 @@
+.card {
+  animation: up 0.8s calc(var(--i) * 70ms) var(--ease) backwards;
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+
+.art {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-m);
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.art canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 1s var(--ease);
+}
+
+.art:hover canvas {
+  transform: scale(1.05);
+}
+
+/* The whole picture is the button. The circle only shows its state. */
+.art button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
+  outline-offset: -6px;
+}
+
+.art button span {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+}
+
+.card h3 {
+  margin-top: var(--s2);
+}
+
+.card p {
+  font-size: var(--t-s);
+  color: var(--grey);
+}
+
+.card mark {
+  background: none;
+  color: var(--black);
+  font-weight: 600;
+}
