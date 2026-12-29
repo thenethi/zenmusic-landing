@@ -4,6 +4,7 @@ import { Features } from './sections/Features';
 import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
 import { HowItWorks } from './sections/HowItWorks';
+import { PayOnce } from './sections/PayOnce';
 import { Search } from './sections/Search';
 import { Sides } from './sections/Sides';
 import { watchPageReady } from './state/page-ready';
@@ -21,6 +22,7 @@ export function App() {
         <Features />
         <Catalog />
         <Sides onChoose={() => undefined} />
+        <PayOnce />
       </main>
     </>
   );
