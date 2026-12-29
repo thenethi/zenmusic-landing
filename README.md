@@ -1,6 +1,6 @@
-# ZenMusic landing page
+# Zen Music Group landing page
 
-**Every scene has its song.** A landing page for ZenMusic, a platform for licensing music for film, TV, ads and games.
+**Every scene has its song.** A landing page for Zen Music Group, a platform for licensing music for film, TV, ads and games.
 
 React and TypeScript, prerendered to static files. No backend.
 
@@ -46,5 +46,6 @@ TODO: hours
 - Built with Claude Code, which wrote most of the code under my direction. Commits name it as co-author.
 - React, Vite, TypeScript, Vitest, Playwright, axe, ESLint.
 - Film: *Tears of Steel* and *Sintel*, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), trimmed, cropped and mirrored.
-- Typeface: Bricolage Grotesque, SIL Open Font License 1.1, cut down to two small files.
+- Typeface: Montserrat from Google Fonts, SIL Open Font License 1.1, served from this site.
+- Smooth wheel scrolling: [Lenis](https://github.com/darkroomengineering/lenis), MIT.
 - Music is generated in the browser. Tracks and artists are made up.

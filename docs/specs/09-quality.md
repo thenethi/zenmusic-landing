@@ -15,7 +15,7 @@
 | Level | Covers |
 | --- | --- |
 | Unit | Matching, validation, splitting money, track data |
-| Browser | Search states, form states, player, stems, overflow, reduced motion |
+| Browser | Search states, form states, player, header, card stack, smooth scroll, overflow, reduced motion |
 | Automated accessibility | axe on the whole page, phone and desktop |
 
 ## Results
@@ -26,12 +26,13 @@
 | --- | --- |
 | Lighthouse mobile, three runs | Performance 96, 98, 98. Accessibility 100. Best practices 100. SEO 100 in the last two runs, 91 before `robots.txt` was added |
 | Lighthouse mobile after the typeface change, two runs | Performance 93, 96. The other three 100 |
-| Lighthouse desktop, one run | 100 in all four |
+| Lighthouse mobile after the header, card stack, footer and Montserrat changes, two runs | Performance 97, 98. The other three 100 |
+| Lighthouse desktop, one run, before those changes | 100 in all four |
 | Largest contentful paint, mobile | 0.8 s |
 | Layout shift | 0 |
-| JavaScript, compressed | 84 kB |
+| JavaScript, compressed | 85 kB, plus 7 kB for Lenis after load |
 | Browser tests, Chromium at phone and desktop size | All pass |
 | Browser tests in GitHub Actions, Firefox and WebKit at desktop size | All pass. Film playback is not covered there |
 | axe, phone and desktop | No violations |
 
-Not yet done: a real iPhone, a real Android phone, a screen reader, and the deployed site.
+Not yet done: a real iPhone, a real Android phone, and a screen reader.
