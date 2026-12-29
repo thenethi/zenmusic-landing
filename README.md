@@ -25,7 +25,7 @@ npm run dev
 - **The hero demonstrates the product.** Four scenes each play with their own song. Skipping changes both.
 - **Black and white interface, colour from content.** Film and cover art bring the colour, so nothing competes with them.
 - **Motion has a job.** Covers move with the real loudness of the track. Steps slide over each other because they happen in order.
-- **People can try it.** Search by feel, split a fee, switch off the drums.
+- **People can try it.** Search by feel, play any track, split a fee.
 - **Nothing is invented.** Quotes are labelled placeholders. Catalog figures come from zenmusicgroup.com.
 
 More in [docs](docs/README.md): architecture, specs and the decision log.
