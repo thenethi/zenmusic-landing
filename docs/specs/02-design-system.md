@@ -11,7 +11,7 @@ All in `src/styles/tokens.css`.
 | Group | Tokens |
 | --- | --- |
 | Colour | `--black --white --panel --grey --ash --line --field --error --blue --berry` |
-| Type | `--font --font-display --tight`, and sizes `--t-s --t-m --t-l --t-xl --t-xxl`, fluid between phone and desktop |
+| Type | `--font --heavy --tight`, and sizes `--t-s --t-m --t-l --t-xl --t-xxl`, fluid between phone and desktop |
 | Space | `--gut` for page sides, `--gap` between sections, `--s1` to `--s6` inside them |
 | Shape | `--r-s --r-m --r-l --r-full` |
 | Motion | `--ease` and `--fast --slow` |
@@ -20,12 +20,14 @@ Track colours (`key`, `rim`) belong to the track, so they live in `tracks.json`.
 
 ## Type
 
-Bricolage Grotesque, self-hosted in two cuts. Headlines use the condensed 750 cut: it has the character of a gig poster and is narrow enough to run very large. Everything else uses the open cut at 400 to 600. Body text is never below 15 px.
+Montserrat from Google Fonts, one variable file served from this site so no visitor data goes to Google. Headlines are 700 with tight tracking, text is 400 to 600, and the footer name is 800. Body text is never below 15 px.
 
 ## Breakpoint
 
 One, at 820 px. Everything between is fluid.
 
 ## Motion
+
+Mouse wheel scrolling is eased by Lenis, loaded after the page is ready. Touch screens keep their native scrolling. Reduced motion turns easing off.
 
 Every movement must do one of three jobs: show that sound is playing, show that something changed, or carry the story between shots. No other animation is allowed.

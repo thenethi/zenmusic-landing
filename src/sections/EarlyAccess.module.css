@@ -102,9 +102,8 @@
 }
 
 .done h3 {
-  font-size: clamp(2.75rem, 4.8vw, 4.5rem);
-  font-family: var(--font-display);
-  font-weight: 750;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-weight: var(--heavy);
   line-height: 0.95;
   letter-spacing: var(--tight);
   overflow-wrap: anywhere;

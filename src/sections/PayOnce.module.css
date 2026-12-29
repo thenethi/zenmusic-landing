@@ -26,9 +26,8 @@
 
 .fee output {
   font-size: var(--t-xxl);
-  font-family: var(--font-display);
-  font-weight: 750;
-  line-height: 0.86;
+  font-weight: var(--heavy);
+  line-height: 1;
   letter-spacing: var(--tight);
   font-variant-numeric: tabular-nums;
 }
@@ -119,9 +118,8 @@
 }
 
 .sum {
-  font-size: clamp(2.125rem, 4.4vw, 4.5rem);
-  font-family: var(--font-display);
-  font-weight: 750;
+  font-size: clamp(1.625rem, 3vw, 3rem);
+  font-weight: var(--heavy);
   line-height: 1;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;

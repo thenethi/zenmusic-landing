@@ -1,6 +1,7 @@
 :root {
   /* Colour: black and white, so film and songs bring the rest */
   --black: #080808;
+  --mask: #000; /* pure black, so film shows only through the footer letters */
   --white: #fff;
   --panel: #191918;
   --bubble: #30302e;
@@ -15,14 +16,14 @@
   --berry: #c81d5b;
 
   /* Type, fluid from phone to wide desktop */
-  --font: 'Bricolage Text', Helvetica, Arial, sans-serif;
-  --font-display: 'Bricolage Display', 'Arial Narrow', Helvetica, Arial, sans-serif;
-  --tight: -0.02em; /* tracking for the display face */
+  --font: Montserrat, Helvetica, Arial, sans-serif;
+  --heavy: 700; /* headlines */
+  --tight: -0.05em; /* tracking for headlines */
   --t-s: 0.9375rem;
-  --t-m: 1.125rem;
-  --t-l: clamp(1.25rem, 1.9vw, 1.75rem);
-  --t-xl: clamp(3.375rem, 8.6vw, 9rem);
-  --t-xxl: clamp(4.75rem, 15vw, 17rem);
+  --t-m: 1.0625rem;
+  --t-l: clamp(1.125rem, 1.6vw, 1.5rem);
+  --t-xl: clamp(2.25rem, 5.4vw, 6rem);
+  --t-xxl: clamp(2.75rem, 8.4vw, 10rem);
 
   /* Space */
   --s1: 8px;
