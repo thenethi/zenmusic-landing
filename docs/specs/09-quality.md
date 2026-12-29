@@ -25,6 +25,7 @@
 | Check | Result |
 | --- | --- |
 | Lighthouse mobile, three runs | Performance 96, 98, 98. Accessibility 100. Best practices 100. SEO 100 in the last two runs, 91 before `robots.txt` was added |
+| Lighthouse mobile after the typeface change, two runs | Performance 93, 96. The other three 100 |
 | Lighthouse desktop, one run | 100 in all four |
 | Largest contentful paint, mobile | 0.8 s |
 | Layout shift | 0 |
