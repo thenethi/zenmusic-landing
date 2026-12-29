@@ -1,30 +1,99 @@
-.step {
-  position: sticky;
-  top: 0;
+.top {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: end;
+  gap: 20px var(--gut);
 }
 
-.step h3 {
+.top p {
+  max-width: 27em;
+  color: var(--ash);
+}
+
+.stack {
+  display: grid;
+  gap: 24px;
+  margin-top: var(--s6);
+}
+
+/* Each card stops a little lower than the last, so the pile shows its edges. */
+.slot {
+  position: sticky;
+  top: calc(84px + var(--i) * 12px);
+}
+
+.card {
+  height: min(78svh, 760px);
+  min-height: 460px;
+  padding: clamp(22px, 3vw, 48px);
+  border-radius: clamp(22px, 2.4vw, 36px);
+  transform: scale(calc(1 - var(--covered, 0) * 0.06));
+  transform-origin: 50% 0;
+}
+
+.time {
+  margin-bottom: auto;
+  align-self: flex-end;
+  padding: 9px 16px;
+  border-radius: var(--r-full);
+  background: var(--white);
+  color: var(--black);
+  font-size: var(--t-s);
+  font-weight: 600;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: end;
+  gap: 20px var(--gut);
+}
+
+.body h3 {
   font-size: var(--t-xxl);
-  font-family: var(--font-display);
-  font-weight: 750;
-  line-height: 0.86;
+  font-weight: var(--heavy);
+  line-height: 1;
   letter-spacing: var(--tight);
 }
 
-.step p {
+.body p {
   max-width: 24em;
-  margin-top: clamp(14px, 1.6vw, 26px);
-  font-size: clamp(1.25rem, 2.2vw, 2.125rem);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: var(--t-l);
+  line-height: 1.35;
+}
+
+.note {
+  margin-top: var(--s4);
+  font-size: var(--t-s);
+  color: var(--ash);
 }
 
 @media (max-width: 820px) {
-  .step {
-    padding-bottom: 104px; /* room for the mini player */
+  .top,
+  .body {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .step h3 {
-    font-size: clamp(3.25rem, 21.5vw, 11rem);
+  .body {
+    gap: 12px;
+  }
+
+  .slot {
+    top: calc(80px + var(--i) * 8px);
+  }
+
+  .card {
+    height: min(70svh, 600px);
+    min-height: 400px;
+  }
+
+  .body h3 {
+    font-size: clamp(2.5rem, 13vw, 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none;
   }
 }
