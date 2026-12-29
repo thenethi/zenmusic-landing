@@ -128,7 +128,8 @@
   width: min(400px, 100%);
 }
 
-.player canvas {
+.player canvas,
+.player img {
   flex: none;
   width: 76px;
   height: 76px;
@@ -170,7 +171,8 @@
     width: 100%;
   }
 
-  .player canvas {
+  .player canvas,
+  .player img {
     width: 60px;
     height: 60px;
   }
@@ -204,7 +206,8 @@
     font-size: 1rem;
   }
 
-  .player canvas {
+  .player canvas,
+  .player img {
     width: 60px;
     height: 60px;
   }

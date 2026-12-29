@@ -79,8 +79,21 @@ const toRgb = (hex: string) => [1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2
 
 export type Draw = (track: Track, look?: Partial<Look>) => void;
 
-/** Returns null when WebGL is missing, so callers can leave the dark panel in place. */
-export function createLiquid(canvas: HTMLCanvasElement): Draw | null {
+/**
+ * Waits for the graphics driver without blocking the page. Asking for the link
+ * status too early freezes the main thread until the shader is compiled, which
+ * can take over a second on Windows.
+ */
+async function compiled(gl: WebGLRenderingContext, program: WebGLProgram) {
+  const parallel = gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null;
+  while (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+    await new Promise((resolve) => setTimeout(resolve, 30));
+  }
+  return Boolean(gl.getProgramParameter(program, gl.LINK_STATUS));
+}
+
+/** Gives null when WebGL is missing, so callers can leave the dark panel in place. */
+export async function createLiquid(canvas: HTMLCanvasElement): Promise<Draw | null> {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
   const program = gl?.createProgram();
   if (!gl || !program) return null;
@@ -93,7 +106,7 @@ export function createLiquid(canvas: HTMLCanvasElement): Draw | null {
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  if (!(await compiled(gl, program))) return null;
   gl.useProgram(program);
 
   // One triangle that covers the whole canvas.
@@ -128,17 +141,23 @@ export function createLiquid(canvas: HTMLCanvasElement): Draw | null {
  * Browsers allow only a few live WebGL canvases. All covers therefore share one
  * hidden renderer and copy their picture out of it.
  */
-let shared: { canvas: HTMLCanvasElement; draw: Draw | null } | undefined;
+type CoverRenderer = (target: HTMLCanvasElement, track: Track, look?: Partial<Look>) => void;
 
-export function drawCover(target: HTMLCanvasElement, track: Track, look?: Partial<Look>) {
-  if (!shared) {
-    const canvas = document.createElement('canvas');
-    shared = { canvas, draw: createLiquid(canvas) };
-  }
-  const { canvas, draw } = shared;
-  if (!draw || !target.width || !target.height) return;
-  if (canvas.width !== target.width) canvas.width = target.width;
-  if (canvas.height !== target.height) canvas.height = target.height;
-  draw(track, look);
-  target.getContext('2d')?.drawImage(canvas, 0, 0);
+let shared: Promise<CoverRenderer> | undefined;
+
+export function getCoverRenderer(): Promise<CoverRenderer> {
+  shared ??= createCoverRenderer();
+  return shared;
+}
+
+async function createCoverRenderer(): Promise<CoverRenderer> {
+  const canvas = document.createElement('canvas');
+  const draw = await createLiquid(canvas);
+  return (target, track, look) => {
+    if (!draw || !target.width || !target.height) return;
+    if (canvas.width !== target.width) canvas.width = target.width;
+    if (canvas.height !== target.height) canvas.height = target.height;
+    draw(track, look);
+    target.getContext('2d')?.drawImage(canvas, 0, 0);
+  };
 }

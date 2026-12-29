@@ -14,7 +14,7 @@ const SLOW_FRAME = 28; // milliseconds
 /** A large live surface that moves with the music and the pointer. Fills its parent. */
 export function LiquidSurface({ className }: { className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const draw = useRef<Draw | null>(null);
+  const liquid = useRef<Promise<Draw | null>>(null);
   const near = useInView(canvas, { margin: '20% 0px' });
   const moving = useMoving();
   const track = usePlaying() ?? AT_REST;
@@ -23,10 +23,6 @@ export function LiquidSurface({ className }: { className?: string }) {
     const el = canvas.current;
     const area = el?.parentElement;
     if (!el || !area || !near) return;
-    draw.current ??= createLiquid(el);
-    const paint = draw.current;
-    if (!paint) return;
-
     let quality = 1;
     const fit = () => {
       const scale = Math.min(window.devicePixelRatio, 1.5) * quality;
@@ -36,12 +32,6 @@ export function LiquidSurface({ className }: { className?: string }) {
       if (Math.abs(el.width - width) > 8) el.width = width;
       if (Math.abs(el.height - height) > 8) el.height = height;
     };
-
-    if (!moving) {
-      fit();
-      paint(track, { at: CENTRE });
-      return;
-    }
 
     let level = 0;
     let press = 0;
@@ -55,21 +45,34 @@ export function LiquidSurface({ className }: { className?: string }) {
       pointer = [(event.clientX - box.left - box.width * CENTRE[0]) / unit, -(event.clientY - box.top - box.height * (1 - CENTRE[1])) / unit];
       press = 1;
     };
-    area.addEventListener('pointermove', onMove);
 
-    const stop = addFrame((now) => {
-      const gap = now - last;
-      last = now;
-      // Slower devices get fewer pixels instead of fewer frames.
-      if (frames++ > 20 && gap > SLOW_FRAME && gap < 400) quality = Math.max(0.45, quality * 0.985);
-      fit();
-      level = smoothLevel(level, getLevel());
-      press *= 0.985;
-      paint(track, { at: CENTRE, time: now / 900, level, pointer, press });
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+
+    liquid.current ??= createLiquid(el);
+    void liquid.current.then((paint) => {
+      if (!paint || cancelled) return;
+      if (!moving) {
+        fit();
+        paint(track, { at: CENTRE });
+        return;
+      }
+      area.addEventListener('pointermove', onMove);
+      stop = addFrame((now) => {
+        const gap = now - last;
+        last = now;
+        // Slower devices get fewer pixels instead of fewer frames.
+        if (frames++ > 20 && gap > SLOW_FRAME && gap < 400) quality = Math.max(0.45, quality * 0.985);
+        fit();
+        level = smoothLevel(level, getLevel());
+        press *= 0.985;
+        paint(track, { at: CENTRE, time: now / 900, level, pointer, press });
+      });
     });
 
     return () => {
-      stop();
+      cancelled = true;
+      stop?.();
       area.removeEventListener('pointermove', onMove);
     };
   }, [near, moving, track]);

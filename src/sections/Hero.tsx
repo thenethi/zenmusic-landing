@@ -105,7 +105,7 @@ export function Hero() {
             ))}
           </div>
           <div className={styles.player}>
-            <Cover track={track} width={152} height={152} live={playing !== null} />
+            <Cover track={track} width={152} height={152} live={playing !== null} readyMade />
             <div className={styles.name}>
               <b>{track.title}</b>
               <span>{track.artist}</span>

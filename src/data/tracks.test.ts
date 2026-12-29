@@ -18,3 +18,8 @@ test.each(tracks)('$title is complete', (t) => {
 test('an unknown id is an error, not a silent blank', () => {
   expect(() => getTrack('nope')).toThrow('Unknown track');
 });
+
+test('every track has a ready-made cover for the hero', () => {
+  const files = Object.keys(import.meta.glob('/public/covers/*.webp')).map((path) => path.split('/').at(-1));
+  expect(files.sort()).toEqual(tracks.map((t) => `${t.id}.webp`).sort());
+});
