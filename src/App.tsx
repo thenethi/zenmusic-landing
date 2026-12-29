@@ -7,6 +7,7 @@ import { HowItWorks } from './sections/HowItWorks';
 import { PayOnce } from './sections/PayOnce';
 import { Search } from './sections/Search';
 import { Sides } from './sections/Sides';
+import { Stems } from './sections/Stems';
 import { watchPageReady } from './state/page-ready';
 
 export function App() {
@@ -23,6 +24,7 @@ export function App() {
         <Catalog />
         <Sides onChoose={() => undefined} />
         <PayOnce />
+        <Stems />
       </main>
     </>
   );
