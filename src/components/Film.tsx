@@ -21,10 +21,10 @@ export function Film({ clip, active = true, priority = false, mirrored = false }
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
-  const near = useInView(box, { margin: '20% 0px' });
+  const onScreen = useInView(box, { margin: '-1px 0px' }); // not when edges only touch
   const moving = useMoving();
   const ready = usePageReady();
-  const run = near && active && moving && ready;
+  const run = onScreen && active && moving && ready;
 
   useEffect(() => {
     const el = video.current;

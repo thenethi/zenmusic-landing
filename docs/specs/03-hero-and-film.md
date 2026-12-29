@@ -23,7 +23,7 @@ Five full-screen shots that slide over each other: desert, face, console, bridge
 - Muted, looping, inline and hidden from assistive technology.
 - The poster shows until the clip is playing.
 - Screens up to 820 px get the 450 x 800 version.
-- Clips load only when their section is near, and only after the page has loaded.
+- Clips load only when they come on screen, and only after the page has loaded.
 - "Pause video" stops every clip and moving canvas on the page.
 - Every shot carries a dark gradient, so white text stays readable on any frame.
 

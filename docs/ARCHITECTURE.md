@@ -140,7 +140,7 @@ stateDiagram-v2
 Nine clips, each with a wide and a tall version, plus posters.
 
 1. A poster shows straight away. The first one is preloaded.
-2. A clip gets its `src` only when its section is about to be seen, and never before the page has loaded.
+2. A clip gets its `src` only when it comes on screen, and never before the page has loaded.
 3. It pauses when it leaves the screen or another shot covers it.
 4. With reduced motion or "Pause video", clips do not load at all.
 
