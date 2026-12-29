@@ -1,0 +1,45 @@
+:root {
+  /* Colour: black and white, so film and songs bring the rest */
+  --black: #080808;
+  --white: #fff;
+  --panel: #191918;
+  --bubble: #30302e;
+  --grey: #62625f; /* quiet text on white */
+  --ash: #b9b9b6; /* quiet text on black */
+  --line: #dadad6;
+  --line-dark: #3b3b39;
+  --field: #80807c;
+  --chip: #efefec;
+  --error: #b3151b;
+  --blue: #1540ff;
+  --berry: #c81d5b;
+
+  /* Type, fluid from phone to wide desktop */
+  --font: 'Host Grotesk', 'Host Grotesk fallback', Helvetica, Arial, sans-serif;
+  --t-s: 0.9375rem;
+  --t-m: 1.125rem;
+  --t-l: clamp(1.25rem, 1.9vw, 1.75rem);
+  --t-xl: clamp(2.75rem, 7vw, 7.25rem);
+  --t-xxl: clamp(3.625rem, 11.4vw, 13.125rem);
+
+  /* Space */
+  --s1: 8px;
+  --s2: 14px;
+  --s3: 20px;
+  --s4: 28px;
+  --s5: 48px;
+  --s6: clamp(36px, 4.6vw, 76px);
+  --gut: clamp(20px, 3vw, 52px);
+  --gap: clamp(88px, 11vw, 180px);
+
+  /* Shape */
+  --r-s: 12px;
+  --r-m: 16px;
+  --r-l: 22px;
+  --r-full: 99px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 0.25s;
+  --slow: 0.9s;
+}
