@@ -25,7 +25,7 @@ Plays "Run the Ridge". Three switches turn melody, bass and drums on and off. Le
 
 ## In their words
 
-Two rows of **placeholder** cards moving in opposite directions, with a vignette at the edges. They pause on hover, on keyboard focus and with a button. Replace each with a real, approved quote, or remove the section.
+Two rows of **placeholder** cards moving in opposite directions, with a vignette at the edges. They pause on hover and with a button. With reduced motion they stay still and scroll by hand. Replace each with a real, approved quote, or remove the section.
 
 ## FAQ
 

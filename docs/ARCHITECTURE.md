@@ -32,11 +32,13 @@ Imports only point downwards.
 
 ```mermaid
 flowchart TD
-  app[App] --> sections[sections: one folder per page section]
+  app[App] --> sections[sections: one file per page section]
   sections --> components[components: buttons, film, liquid canvas]
   sections --> state[state: player, motion]
   components --> state
   state --> engines[engines: synth, liquid, frame loop]
+  components --> engines
+  components --> hooks[hooks: in view, covered, seen]
   sections --> services[services: search, early access]
   services --> lib[lib: pure functions]
   sections --> lib
@@ -47,7 +49,8 @@ flowchart TD
 | --- | --- | --- |
 | `src/sections` | One component and one stylesheet per page section | May use anything below |
 | `src/components` | Shared building blocks | Know nothing about sections |
-| `src/state` | Two small stores: player and motion | The only shared state |
+| `src/state` | Small stores: player, motion, page ready | The only shared state |
+| `src/hooks` | What is on screen | Generic, no page knowledge |
 | `src/engines` | Web Audio, WebGL and the frame loop | No React |
 | `src/services` | Async calls, simulated for now | The seam where a real API goes |
 | `src/lib` | Matching, validation and money | Pure, unit tested |
@@ -83,7 +86,7 @@ Server and first client render must match. Anything that depends on the device (
 | Form values and errors | `EarlyAccess` | Nobody else needs it |
 | Loudness | Read from the synth every frame | Changes 60 times a second, so it never enters React state |
 
-Both stores are plain modules read with `useSyncExternalStore`, so there is no provider nesting and no library.
+The stores are plain modules read with `useSyncExternalStore`, so there is no provider nesting and no library.
 
 ## 6. Main flows
 
