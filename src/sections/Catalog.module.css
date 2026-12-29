@@ -1,5 +1,5 @@
 .title {
-  font-size: clamp(3.125rem, 9.4vw, 11.25rem);
+  font-size: clamp(4rem, 12vw, 14rem);
 }
 
 .title span {

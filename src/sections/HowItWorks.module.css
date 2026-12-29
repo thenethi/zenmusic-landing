@@ -5,8 +5,10 @@
 
 .step h3 {
   font-size: var(--t-xxl);
-  line-height: 0.9;
-  letter-spacing: -0.055em;
+  font-family: var(--font-display);
+  font-weight: 750;
+  line-height: 0.86;
+  letter-spacing: var(--tight);
 }
 
 .step p {
@@ -23,6 +25,6 @@
   }
 
   .step h3 {
-    font-size: clamp(3.25rem, 17.4vw, 8rem);
+    font-size: clamp(3.25rem, 21.5vw, 11rem);
   }
 }

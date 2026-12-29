@@ -55,9 +55,10 @@
 
 .name {
   font-size: var(--t-xl);
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-weight: 750;
   line-height: 1.1;
-  letter-spacing: -0.05em;
+  letter-spacing: var(--tight);
   transition: opacity 0.3s;
 }
 

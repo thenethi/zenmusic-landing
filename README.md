@@ -46,5 +46,5 @@ TODO: hours
 - Built with Claude Code, which wrote most of the code under my direction. Commits name it as co-author.
 - React, Vite, TypeScript, Vitest, Playwright, axe, ESLint.
 - Film: *Tears of Steel* and *Sintel*, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), trimmed, cropped and mirrored.
-- Typeface: Host Grotesk, SIL Open Font License 1.1.
+- Typeface: Bricolage Grotesque, SIL Open Font License 1.1, cut down to two small files.
 - Music is generated in the browser. Tracks and artists are made up.
