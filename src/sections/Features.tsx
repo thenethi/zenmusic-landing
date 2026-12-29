@@ -31,7 +31,7 @@ function Signatures() {
   );
 }
 
-/** Every feature here is one ZenMusic describes on its own site. */
+/** Every feature here is one Zen Music Group describes on its own site. */
 export function Features() {
   return (
     <section id="features" className={ui.dark} aria-labelledby="features-title">

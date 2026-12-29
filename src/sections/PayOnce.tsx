@@ -22,7 +22,7 @@ export function PayOnce() {
         <h2 id="pay-title">
           <span>Pay once.</span> <span>Everyone gets paid.</span>
         </h2>
-        <p>A song can have several owners. ZenMusic takes one payment and splits it between them, taxes included.</p>
+        <p>A song can have several owners. Zen Music Group takes one payment and splits it between them, taxes included.</p>
       </div>
       <div className={styles.fee}>
         <label htmlFor="fee">Drag to change the license fee</label>

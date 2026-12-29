@@ -34,7 +34,7 @@ export function Quotes() {
     <Shot id="quotes" className={cx(styles.quotes, held && styles.held)} aria-labelledby="quotes-title" backdrop={<Film clip="workshop" />}>
       <div className={styles.caption}>
         <h2 id="quotes-title">In their words</h2>
-        <p>Placeholder quotes. Real ones go here once ZenMusic’s customers have approved them.</p>
+        <p>Placeholder quotes. Real ones go here once Zen Music Group’s customers have approved them.</p>
       </div>
       <div className={styles.belt} {...(reduced && { tabIndex: 0, role: 'region', 'aria-label': 'Placeholder quotes, scroll sideways' })}>
         {ROWS.map((row, i) => (
