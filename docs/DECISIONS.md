@@ -14,3 +14,4 @@
 | 10 | Lenis for wheel scrolling | Eases scrolling while keeping the real scrollbar, sticky cards and anchors | 7 kB compressed, loaded after the page is ready. Skipped on touch and reduced motion |
 | 11 | Film inside the footer name uses a blend mode | Real text and a normal video, no canvas | Needs a pure black footer |
 | 12 | cobe draws the globe | A dotted globe needs map data and careful shading. It is small and has no dependencies | 7 kB compressed, fetched only near the end of the page |
+| 13 | Styles are written into the HTML | One reply is enough to draw the page, which matters most on slow connections | The styles are not cached apart from the page, about 7 kB compressed per visit |
