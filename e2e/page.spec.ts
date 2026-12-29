@@ -256,9 +256,32 @@ test('opening the page compiles no shader, and covers still draw further down', 
 
 test('the hero cover is a picture until music plays', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'needs WebGL in the test machine');
+  // Phones up to 400 px wide show the song without its cover.
+  await page.setViewportSize({ width: 820, height: 900 });
   await page.goto('/');
   const hero = page.getByRole('region', { name: 'Introduction' });
   await expect(hero.locator('img[src*="/covers/"]')).toBeVisible();
   await page.getByRole('button', { name: 'Play Neon Laundry' }).click();
   await expect.poll(() => hero.locator('canvas').evaluate((el) => (el as HTMLCanvasElement).getContext('2d')?.getImageData(76, 76, 1, 1).data[3])).toBe(255);
+});
+
+test('phones show one card at a time, and every card can be swiped to', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  for (const row of [page.locator('#search ul').first(), page.getByRole('region', { name: 'Features, scroll sideways' })]) {
+    await row.scrollIntoViewIfNeeded();
+    const cards = row.locator(':scope > *');
+    const tops = await cards.evaluateAll((els) => els.map((el) => (el as HTMLElement).offsetTop));
+    expect(new Set(tops).size).toBe(1);
+    await cards.last().scrollIntoViewIfNeeded();
+    await expect(cards.last()).toBeInViewport({ ratio: 0.5 });
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test('the features grid takes no keyboard stop when nothing scrolls', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('#features h3').first()).toBeAttached();
+  await expect(page.getByRole('region', { name: 'Features, scroll sideways' })).toHaveCount(0);
 });
