@@ -20,4 +20,16 @@
 
 ## Results
 
-Filled in when they have been run.
+29 December 2026, production build served locally.
+
+| Check | Result |
+| --- | --- |
+| Lighthouse mobile, three runs | Performance 96, 98, 98. Accessibility 100. Best practices 100. SEO 100 in the last two runs, 91 before `robots.txt` was added |
+| Lighthouse desktop, one run | 100 in all four |
+| Largest contentful paint, mobile | 0.8 s |
+| Layout shift | 0 |
+| JavaScript, compressed | 84 kB |
+| Browser tests, Chromium at phone and desktop size | All pass |
+| axe, phone and desktop | No violations |
+
+Not yet done: a real iPhone, a real Android phone, a screen reader, and the deployed site.
