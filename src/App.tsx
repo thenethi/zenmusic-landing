@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Catalog } from './sections/Catalog';
+import { Faq } from './sections/Faq';
 import { Features } from './sections/Features';
 import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
@@ -27,6 +28,7 @@ export function App() {
         <PayOnce />
         <Stems />
         <Quotes />
+        <Faq />
       </main>
     </>
   );
