@@ -30,6 +30,7 @@
 | Layout shift | 0 |
 | JavaScript, compressed | 84 kB |
 | Browser tests, Chromium at phone and desktop size | All pass |
+| Browser tests in GitHub Actions, Firefox and WebKit at desktop size | All pass. Film playback is not covered there |
 | axe, phone and desktop | No violations |
 
 Not yet done: a real iPhone, a real Android phone, a screen reader, and the deployed site.
