@@ -2,11 +2,11 @@
 
 ## From brief to broadcast
 
-Seven tiles: search with a scene, ownership, one thread, signatures, contract checks, no account needed, private briefs. Every feature is one ZenMusic describes publicly. Sample terms are labelled as examples.
+Seven tiles: search with a scene, ownership, one thread, signatures, contract checks, no account needed, private briefs. Every feature is one Zen Music Group describes publicly. Sample terms are labelled as examples.
 
 ## Catalog
 
-"100,000 recordings. None made by AI." Figures come from zenmusicgroup.com, checked December 2026, and are credited in the footer.
+"100,000+ recordings. None made by AI.", with four figures: cleared tracks, artists, subgenres, and labels and publishers. Figures come from zenmusicgroup.com, checked December 2026, and are credited in the footer.
 
 ## Two sides
 
@@ -18,10 +18,6 @@ Seven tiles: search with a scene, ownership, one thread, signatures, contract ch
 ## Pay once
 
 A slider from $1,000 to $20,000 in steps of $500. The fee splits 50 / 25 / 25 between a label and two publishers. The parts always add up to the fee. Labelled as an example.
-
-## Take the song apart
-
-Plays "Run the Ridge". Three switches turn melody, bass and drums on and off. Leaving the section turns all three back on.
 
 ## In their words
 

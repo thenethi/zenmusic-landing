@@ -21,7 +21,7 @@ export function Sides({ onChoose }: { onChoose: (role: Role) => void }) {
       <Shot as="div" className={styles.side} backdrop={<LiquidSurface className={styles.surface} />}>
         <h2>You have the song</h2>
         <p>
-          For labels, publishers and distributors. Bring in your catalog, be found by how it sounds, and license on your own contract, only when you
+          For labels, publishers and distributors. Bring in your catalog by CSV, DDEX, Drive or upload, be found by how it sounds, and license on your own contract, only when you
           approve.
         </p>
         <a className={ui.button} href="#access" onClick={() => onChoose('holder')}>

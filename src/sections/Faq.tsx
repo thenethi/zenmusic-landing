@@ -10,7 +10,7 @@ const QUESTIONS = [
   },
   {
     question: 'Whose contract do we sign?',
-    answer: 'The rights holder’s. They bring their own agreement, and you review and negotiate it on ZenMusic.',
+    answer: 'The rights holder’s. They bring their own agreement, and you review and negotiate it on Zen Music Group.',
   },
   {
     question: 'What if a song has several owners?',
@@ -18,12 +18,12 @@ const QUESTIONS = [
   },
   {
     question: 'Is any of the catalog made by AI?',
-    answer: 'No. Every track in the ZenMusic catalog is recorded by people. AI helps with search, and catalog music isn’t used to train music generators.',
+    answer: 'No. Every track in the Zen Music Group catalog is recorded by people. AI helps with search, and catalog music isn’t used to train music generators.',
   },
   {
-    question: 'What am I watching and hearing?',
+    question: 'What happens to the files I upload?',
     answer:
-      'The scenes come from two open films by the Blender Foundation, which have no connection to ZenMusic. The tracks are made up for this demo, and your browser generates the sound.',
+      'Briefs, videos and reference tracks are used only for your search. They are never shared with third parties and never used to train AI models.',
   },
 ];
 
