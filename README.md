@@ -1,0 +1,50 @@
+# ZenMusic landing page
+
+**Every scene has its song.** A landing page for ZenMusic, a platform for licensing music for film, TV, ads and games.
+
+React and TypeScript, prerendered to static files. No backend.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run check` runs types, lint and unit tests. `npm run build` then `npm run test:e2e` runs the browser tests.
+
+## See every state
+
+| State | How |
+| --- | --- |
+| Search error | **Search for `error`** |
+| Search with no results | Search for `zzz` |
+| Form error | Submit it empty |
+| Form failure | Use an email starting with `error@` |
+
+## Design decisions
+
+- **The hero demonstrates the product.** Four scenes each play with their own song. Skipping changes both.
+- **Black and white interface, colour from content.** Film and cover art bring the colour, so nothing competes with them.
+- **Motion has a job.** Covers move with the real loudness of the track. Steps slide over each other because they happen in order.
+- **People can try it.** Search by feel, split a fee, switch off the drums.
+- **Nothing is invented.** Quotes are labelled placeholders. Catalog figures come from zenmusicgroup.com.
+
+More in [docs](docs/README.md): architecture, specs and the decision log.
+
+## What I would do next
+
+1. Test on real phones and with a screen reader.
+2. Replace the placeholder quotes, or remove the section.
+3. Connect real search and the form, as planned in [the architecture](docs/ARCHITECTURE.md#10-moving-to-a-real-backend).
+4. Measure which sections lead to sign-ups, and cut the ones that do not.
+
+## Time spent
+
+TODO: hours
+
+## Tools and credits
+
+- Built with Claude Code, which wrote most of the code under my direction. Commits name it as co-author.
+- React, Vite, TypeScript, Vitest, Playwright, axe, ESLint.
+- Film: *Tears of Steel* and *Sintel*, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), trimmed, cropped and mirrored.
+- Typeface: Host Grotesk, SIL Open Font License 1.1.
+- Music is generated in the browser. Tracks and artists are made up.
