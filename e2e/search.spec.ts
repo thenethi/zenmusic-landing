@@ -32,7 +32,7 @@ test('a failed search can be retried', async ({ page }) => {
 
 test('a newer search wins over an older one', async ({ page }) => {
   await search(page, 'error');
-  await page.getByRole('button', { name: 'calm piano' }).click();
+  await page.getByRole('button', { name: 'Calm Piano' }).click();
   await expect(page.locator('#search li h3').first()).toHaveText('Slow Tide');
   await page.waitForTimeout(800);
   await expect(status(page)).not.toHaveText('Search failed');

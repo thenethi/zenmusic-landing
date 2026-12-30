@@ -28,4 +28,6 @@ The count or state is announced politely to screen readers.
 
 Each cover plays its track. "Request" opens the form as a buyer, with the track named.
 
+The example search and suggestions start each word with a capital. Matching ignores case.
+
 On phones the results and the suggestions are each one row to swipe.

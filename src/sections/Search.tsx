@@ -9,8 +9,8 @@ import { searchTracks } from '../services/search-tracks';
 import { TrackCard } from './TrackCard';
 import styles from './Search.module.css';
 
-const EXAMPLE = 'warm acoustic, hopeful';
-const SUGGESTIONS = ['tense strings', 'night synth', 'calm piano', 'energetic drums'];
+const EXAMPLE = 'Warm Acoustic, Hopeful';
+const SUGGESTIONS = ['Tense Strings', 'Night Synth', 'Calm Piano', 'Energetic Drums'];
 
 type State = { status: 'loading' | 'empty' | 'error' } | { status: 'results'; matches: Match[] };
 
@@ -103,7 +103,7 @@ export function Search({ onRequest }: { onRequest: (title: string) => void }) {
         {state.status === 'empty' && (
           <div className={styles.message}>
             <h3>Nothing here sounds like that</h3>
-            <p>This demo has {tracks.length} tracks. Try fewer words, such as “calm piano”.</p>
+            <p>This demo has {tracks.length} tracks. Try fewer words, such as “Calm Piano”.</p>
           </div>
         )}
         {state.status === 'error' && (
