@@ -11,7 +11,6 @@ import { Hero } from './sections/Hero';
 import { HowItWorks } from './sections/HowItWorks';
 import { MiniPlayer } from './sections/MiniPlayer';
 import { PayOnce } from './sections/PayOnce';
-import { Quotes } from './sections/Quotes';
 import { Search } from './sections/Search';
 import { Sides } from './sections/Sides';
 import { useSmoothScroll } from './hooks/use-smooth-scroll';
@@ -45,7 +44,6 @@ export function App() {
         <Catalog />
         <Sides onChoose={chooseRole} />
         <PayOnce />
-        <Quotes />
         <EarlyAccess role={role} trackTitle={trackTitle} onRole={setRole} />
         <Faq />
         <GlobeCta />

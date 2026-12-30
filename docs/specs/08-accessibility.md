@@ -6,7 +6,7 @@ Target: WCAG 2.1 AA.
 - Text over film sits on a gradient. Text contrast is at least 4.5:1, or 3:1 when large.
 - Touch targets are at least 44 px.
 - One `h1`, headings in order, sections labelled.
-- Film, covers and duplicate marquee cards are hidden from screen readers.
+- Film and covers are hidden from screen readers.
 - Search results, form errors and success are announced.
-- "Pause video" and "Pause the quotes" stop movement that lasts over five seconds.
-- `prefers-reduced-motion`: no clips, no marquee, no entrance animation. Quotes scroll by hand.
+- "Pause video" stops movement that lasts over five seconds.
+- `prefers-reduced-motion`: no clips and no entrance animation.

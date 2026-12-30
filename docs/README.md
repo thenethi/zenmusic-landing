@@ -14,7 +14,7 @@ Each spec says what a feature must do. If the code and the spec disagree, one of
 | [03 Hero and film](specs/03-hero-and-film.md) | Opening scenes, background video |
 | [04 Search](specs/04-search.md) | Matching rules and every state |
 | [05 Music and liquid](specs/05-music-and-liquid.md) | Generated sound, player, cover art |
-| [06 Feature sections](specs/06-feature-sections.md) | Bento, catalog, pay once, quotes, FAQ |
+| [06 Feature sections](specs/06-feature-sections.md) | Bento, catalog, pay once, FAQ |
 | [07 Early access](specs/07-early-access.md) | Form rules and states |
 | [08 Accessibility](specs/08-accessibility.md) | WCAG 2.1 AA commitments |
 | [09 Quality](specs/09-quality.md) | Performance budget, tests, what has been run |

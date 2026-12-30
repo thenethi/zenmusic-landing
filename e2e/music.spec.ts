@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 
 test('nothing plays until asked, and only one track plays at a time', async ({ page }, info) => {
   test.skip(info.project.name === 'phone', 'phones have no scene buttons');
-  await expect(page.getByRole('button', { name: /^Pause (?!video|the quotes)/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /^Pause (?!video)/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Play Neon Laundry' }).click();
   await expect(page.getByRole('button', { name: 'Pause Neon Laundry' })).toBeVisible();
   await page.getByRole('button', { name: 'Next scene' }).click();
