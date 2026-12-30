@@ -285,3 +285,26 @@ test('the features grid takes no keyboard stop when nothing scrolls', async ({ p
   await expect(page.locator('#features h3').first()).toBeAttached();
   await expect(page.getByRole('region', { name: 'Features, scroll sideways' })).toHaveCount(0);
 });
+
+for (const width of [390, 1280, 1350, 1440]) {
+  test(`nothing jumps when the font arrives late, at ${width} px`, async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'only Chromium reports layout shifts');
+    await page.setViewportSize({ width, height: 800 });
+    await page.route('**/*.woff2', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      await route.continue();
+    });
+    await page.addInitScript(() => {
+      const shifts: number[] = [];
+      Object.assign(window, { shifts });
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) shifts.push((entry as PerformanceEntry & { value: number }).value);
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(500);
+    const total = await page.evaluate(() => (window as unknown as { shifts: number[] }).shifts.reduce((sum, shift) => sum + shift, 0));
+    expect(total).toBeLessThan(0.05);
+  });
+}

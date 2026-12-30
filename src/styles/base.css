@@ -6,6 +6,17 @@
   src: url('./montserrat.woff2') format('woff2');
 }
 
+/* Arial stretched to Montserrat's size, so nothing moves when the real font arrives. */
+@font-face {
+  font-family: 'Montserrat stand-in';
+  font-weight: 400 900;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 109%;
+  ascent-override: 89%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
 *,
 *::before,
 *::after {

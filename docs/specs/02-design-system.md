@@ -32,7 +32,7 @@ Track colours (`key`, `rim`) belong to the track, so they live in `tracks.json`.
 
 ## Type
 
-Montserrat from Google Fonts, one variable file served from this site so no visitor data goes to Google. Headlines are 700 with tight tracking, text is 400 to 600, and the footer name is 800. Text to read is never below 15 px. `--t-xs`, 14 px, is only for labels inside the small product pictures and the button on very narrow phones.
+Montserrat from Google Fonts, one variable file served from this site so no visitor data goes to Google. Until it arrives, a stand-in made from Arial at Montserrat's size holds its place, so nothing moves. Headlines are 700 with tight tracking, text is 400 to 600, and the footer name is 800. Text to read is never below 15 px. `--t-xs`, 14 px, is only for labels inside the small product pictures and the button on very narrow phones.
 
 ## Main button
 

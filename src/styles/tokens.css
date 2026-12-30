@@ -31,7 +31,7 @@
   --shadow: 0 14px 38px -8px rgb(0 0 0 / 0.42);
 
   /* Type, fluid from phone to wide desktop */
-  --font: Montserrat, Helvetica, Arial, sans-serif;
+  --font: Montserrat, 'Montserrat stand-in', Helvetica, Arial, sans-serif;
   --heavy: 700; /* headlines */
   --tight: -0.05em; /* tracking for headlines */
   --t-xs: 0.875rem; /* labels in small product pictures, and the narrowest buttons */
