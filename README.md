@@ -26,20 +26,20 @@ npm run dev
 - **One blue, used with care.** It is the accent on zenmusicgroup.com. Buttons stay black and white so they stand out, and every cover is drawn in the same colour family.
 - **Motion has a job.** Covers move with the real loudness of the track. Steps slide over each other because they happen in order.
 - **People can try it.** Search by feel, play any track, split a fee.
-- **Nothing is invented.** Quotes are labelled placeholders. Catalog figures come from zenmusicgroup.com.
+- **Nothing is invented.** There are no customer quotes, because I have no real ones. Catalog figures and features come from zenmusicgroup.com.
 
 More in [docs](docs/README.md): architecture, specs and the decision log.
 
 ## What I would do next
 
 1. Test on real phones and with a screen reader.
-2. Replace the placeholder quotes, or remove the section.
+2. Add customer quotes once there are real, approved ones.
 3. Connect real search and the form, as planned in [the architecture](docs/ARCHITECTURE.md#10-moving-to-a-real-backend).
 4. Measure which sections lead to sign-ups, and cut the ones that do not.
 
 ## Time spent
 
-About 4 hours, on 29 December 2026, working with Claude Code. It planned, wrote and tested most of the code. I set the direction, reviewed each version and asked for changes.
+About 6 hours, on 29 and 30 December 2026, working with Claude Code. It planned, wrote and tested most of the code. I set the direction, reviewed each version and asked for changes.
 
 ## Tools and credits
 
