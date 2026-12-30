@@ -12,7 +12,7 @@ function subscribe(listener: () => void) {
   return () => query.removeEventListener('change', listener);
 }
 
-export const useReducedMotion = () =>
+const useReducedMotion = () =>
   useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false);
 
 /** True when film and canvases may move. A press on the button beats the system setting. */

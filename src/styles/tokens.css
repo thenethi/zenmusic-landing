@@ -34,7 +34,7 @@
   --font: Montserrat, Helvetica, Arial, sans-serif;
   --heavy: 700; /* headlines */
   --tight: -0.05em; /* tracking for headlines */
-  --t-xs: 0.875rem; /* only inside the small product pictures */
+  --t-xs: 0.875rem; /* labels in small product pictures, and the narrowest buttons */
   --t-s: 0.9375rem;
   --t-m: 1.0625rem;
   --t-l: clamp(1.125rem, 1.6vw, 1.5rem);

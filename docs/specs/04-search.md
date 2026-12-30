@@ -17,7 +17,7 @@ Twelve made-up tracks in `src/data/tracks.json`. Each has a title, artist, lengt
 
 | State | Trigger | Shown |
 | --- | --- | --- |
-| Results | Page load, with the example search | Up to four covers, matching tags in bold |
+| Results | Page load, with the example search | Up to four covers, matching tags in bold blue |
 | Loading | Any search | Four placeholders and "Searching" |
 | No results | Nothing matches, for example `zzz` | What to try instead |
 | Error | **Type `error`** | A message and "Try again" |

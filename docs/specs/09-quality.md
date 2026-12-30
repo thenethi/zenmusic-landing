@@ -14,13 +14,13 @@
 
 | Level | Covers |
 | --- | --- |
-| Unit | Matching, validation, splitting money, track data |
+| Unit | Matching, validation, splitting money, track data, simulated requests, and that styles only use tokens |
 | Browser | Search states, form states, player, header, card stack, smooth scroll, overflow, reduced motion |
 | Automated accessibility | axe on the whole page, phone and desktop |
 
 ## Results
 
-29 December 2026, production build served locally.
+29 and 30 December 2026, production build served locally unless a row says otherwise. Oldest first, so the last Lighthouse row is the current state.
 
 | Check | Result |
 | --- | --- |
@@ -33,9 +33,10 @@
 | Lighthouse after the blue palette and oil artwork | Mobile 100, 100 and desktop 100 for performance. The other three 100 |
 | Lighthouse desktop on a copied slow connection, 1.9 s to the first reply | Performance 73 before those changes, 75 and 76 after. The wait itself is the limit |
 | Lighthouse desktop, one run, before those changes | 100 in all four |
+| Lighthouse after the tokens, two sides and quotes changes | Mobile 100 and desktop 100 in all four. The live site, mobile, also 100 in all four |
 | Largest contentful paint, mobile | 0.8 s |
 | Layout shift | 0 |
-| JavaScript, compressed | 86 kB, plus 7 kB for Lenis and 7 kB for the globe, both loaded late |
+| JavaScript, compressed | 85 kB, plus 7 kB for Lenis and 7 kB for the globe, both loaded late |
 | Browser tests, Chromium at phone and desktop size | All pass |
 | Browser tests in GitHub Actions, Firefox and WebKit at desktop size | All pass. Film playback is not covered there |
 | Every screen viewed at 320, 390, 768 and 844 px (on its side), touch emulation in Chromium | Four layout faults found, fixed and covered by tests |

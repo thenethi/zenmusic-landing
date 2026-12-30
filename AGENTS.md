@@ -28,9 +28,9 @@ npm run test:e2e   # browser tests, run after a build
 ## Working rules
 
 1. **Spec first.** If behaviour changes, change its spec in `docs/specs` in the same commit.
-2. **Small commits.** One idea each, written as `type: summary` (`feat`, `fix`, `docs`, `test`, `perf`, `chore`).
+2. **Small commits.** One idea each, written as `type: summary` (`feat`, `fix`, `docs`, `test`, `refactor`, `style`, `perf`, `chore`).
 3. **Never commit red.** `npm run check` and `npm run build` pass before every commit.
-4. **Tokens only.** Colours, type sizes and spacing come from `src/styles/tokens.css`. Track colours come from the data file.
+4. **Tokens only.** Colours, type sizes and spacing come from `src/styles/tokens.css`, and a unit test enforces it. Track colours come from the data file.
 5. **Logic stays out of components.** Matching, validation and splitting money are pure functions in `src/lib`, with unit tests.
 6. **Dependencies are a cost.** The site ships React, Lenis for wheel scrolling and cobe for the globe, and nothing else at runtime. Discuss before adding to that.
 
