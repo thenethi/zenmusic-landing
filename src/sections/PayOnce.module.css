@@ -1,3 +1,12 @@
+/* The one section in full colour */
+.pay {
+  background: var(--blue);
+}
+
+.pay > p {
+  color: var(--black);
+}
+
 .top {
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -11,7 +20,6 @@
 
 .top p {
   max-width: 26em;
-  color: var(--grey);
 }
 
 .fee {
@@ -105,7 +113,7 @@
 }
 
 .shade {
-  background: linear-gradient(rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.3) 45%, rgb(0 0 0 / 0.8));
+  background: linear-gradient(rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.3) 50%, rgb(0 0 0 / 0.8));
 }
 
 .shade ~ * {
@@ -145,6 +153,6 @@
   }
 
   .shade {
-    background: rgb(0 0 0 / 0.5);
+    background: rgb(0 0 0 / 0.62);
   }
 }

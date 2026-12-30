@@ -27,7 +27,7 @@
   min-height: 176px;
   padding: clamp(18px, 1.7vw, 28px);
   border-radius: var(--r-l);
-  background: rgb(14 14 14 / 0.74);
+  background: rgb(8 14 19 / 0.74);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.13);
   backdrop-filter: blur(16px) saturate(1.3);
 }
@@ -67,6 +67,10 @@
 }
 
 /* Phones get a plain list: name on the left, figure on the right. */
+.facts div:first-child .value {
+  color: var(--blue);
+}
+
 @media (max-width: 820px) {
   .facts {
     display: block;

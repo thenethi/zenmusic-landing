@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Cover } from '../components/Cover';
 import ui from '../components/ui.module.css';
 import { getTrack } from '../data/tracks';
+import { cx } from '../lib/cx';
 import { formatUsd, splitFee } from '../lib/split-fee';
 import styles from './PayOnce.module.css';
 
@@ -17,7 +18,7 @@ export function PayOnce() {
   const parts = splitFee(fee, SHARES);
 
   return (
-    <section id="pay" className={ui.paper} aria-labelledby="pay-title">
+    <section id="pay" className={cx(ui.paper, styles.pay)} aria-labelledby="pay-title">
       <div className={styles.top}>
         <h2 id="pay-title">
           <span>Pay once.</span> <span>Everyone gets paid.</span>

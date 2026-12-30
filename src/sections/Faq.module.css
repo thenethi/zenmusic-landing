@@ -1,4 +1,5 @@
 .faq {
+  background: var(--tint);
   display: grid;
   grid-template-columns: 2fr 3fr;
   gap: var(--s5) var(--gut);
@@ -37,6 +38,7 @@
   flex: none;
   width: 17px;
   height: 17px;
+  color: var(--blue-deep);
   background:
     linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat,
     linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat;

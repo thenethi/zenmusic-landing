@@ -1,19 +1,22 @@
 :root {
-  /* Colour: black and white, so film and songs bring the rest */
-  --black: #080808;
+  /* Colour: one blue on near-black. Buttons stay black and white. */
+  --black: #06090c;
   --mask: #000; /* pure black, so film shows only through the footer letters */
   --white: #fff;
-  --panel: #191918;
-  --bubble: #30302e;
-  --grey: #62625f; /* quiet text on white */
-  --ash: #b9b9b6; /* quiet text on black */
-  --line: #dadad6;
-  --line-dark: #3b3b39;
-  --field: #80807c;
+  --blue: #0ea5e9; /* dark text on it, never white */
+  --blue-deep: #0369a1; /* blue text on light */
+  --blue-dark: #075985;
+  --blue-night: #0c2d42;
+  --tint: #e9f5fc;
+  --panel: #0f1a22;
+  --bubble: #1b2d3a;
+  --grey: #566069; /* quiet text on white */
+  --ash: #b3bdc5; /* quiet text on black */
+  --line: #d3dde4;
+  --line-dark: #2a3a46;
+  --field: #75808a;
   --chip: #efefec;
   --error: #b3151b;
-  --blue: #1540ff;
-  --berry: #c81d5b;
 
   /* Type, fluid from phone to wide desktop */
   --font: Montserrat, Helvetica, Arial, sans-serif;

@@ -22,7 +22,7 @@ const ROUTES: [Place, Place][] = [
   [SEOUL, SYDNEY],
 ];
 
-const ORANGE: [number, number, number] = [1, 0.36, 0.06];
+const BLUE: [number, number, number] = [0.05, 0.65, 0.91]; // --blue
 
 /** Puts a white dotted globe in the box. The library is fetched only when this is called. */
 export async function createGlobe(canvas: HTMLCanvasElement, size: number): Promise<Globe> {
@@ -39,11 +39,11 @@ export async function createGlobe(canvas: HTMLCanvasElement, size: number): Prom
     mapBrightness: 1.3,
     baseColor: [1, 1, 1],
     glowColor: [1, 1, 1],
-    markerColor: ORANGE,
+    markerColor: BLUE,
     markers: PLACES.map((location) => ({ location, size: 0.045 })),
     markerElevation: 0,
     arcs: ROUTES.map(([from, to]) => ({ from, to })),
-    arcColor: ORANGE,
+    arcColor: BLUE,
     arcWidth: 0.4,
     arcHeight: 0.22,
   });

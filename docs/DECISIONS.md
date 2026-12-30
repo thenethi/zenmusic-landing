@@ -15,3 +15,4 @@
 | 11 | Film inside the footer name uses a blend mode | Real text and a normal video, no canvas | Needs a pure black footer |
 | 12 | cobe draws the globe | A dotted globe needs map data and careful shading. It is small and has no dependencies | 7 kB compressed, fetched only near the end of the page |
 | 13 | Styles are written into the HTML | One reply is enough to draw the page, which matters most on slow connections | The styles are not cached apart from the page, about 7 kB compressed per visit |
+| 14 | One blue, and covers from one colour family | Twelve unrelated cover colours looked like a rainbow. The blue is the company's own accent | Covers are told apart by shape more than by colour |

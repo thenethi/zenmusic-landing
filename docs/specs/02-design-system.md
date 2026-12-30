@@ -2,7 +2,7 @@
 
 ## Idea
 
-The interface is black and white so that film and song bring the colour. Nothing decorative is added on top.
+One blue on near-black. The blue is the accent on zenmusicgroup.com, so the page belongs to the company. Buttons stay black and white, so they stand out from the blue around them.
 
 ## Tokens
 
@@ -10,13 +10,22 @@ All in `src/styles/tokens.css`.
 
 | Group | Tokens |
 | --- | --- |
-| Colour | `--black --white --panel --grey --ash --line --field --error --blue --berry` |
+| Colour | `--black --white --panel --bubble --grey --ash --line --field --error`, and the blues: `--blue --blue-deep --blue-dark --blue-night --tint` |
 | Type | `--font --heavy --tight`, and sizes `--t-s --t-m --t-l --t-xl --t-xxl`, fluid between phone and desktop |
 | Space | `--gut` for page sides, `--gap` between sections, `--s1` to `--s6` inside them |
 | Shape | `--r-s --r-m --r-l --r-full` |
 | Motion | `--ease` and `--fast --slow` |
 
-Track colours (`key`, `rim`) belong to the track, so they live in `tracks.json`.
+Track colours (`key`, `rim`) belong to the track, so they live in `tracks.json`. They stay between cyan and indigo, with a warm centre.
+
+## Where blue goes
+
+- One section in full colour: pay once.
+- One figure: 100,000+.
+- Small signs of state: scene progress, step times, matching tags, agreed terms.
+- `--tint` for light cards and the FAQ.
+- Text on `--blue` is dark, never white. Blue text on light uses `--blue-deep`.
+- The dome and console films are saved with less colour, so they do not compete.
 
 ## Type
 
