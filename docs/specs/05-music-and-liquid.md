@@ -16,7 +16,7 @@
 
 - The hero shows ready-made cover pictures from `public/covers` until music plays, so opening the page needs no WebGL. `node scripts/draw-covers.mjs` redraws them after a cover changes.
 - The shader compiles in the background. The page never waits for it.
-- A shader draws a dark liquid surface shaken into standing waves. `sym` sets the symmetry, `k` the fineness, `key` and `rim` the two lights.
+- A shader draws glowing oil on dark water. `shape` is ripple, swirl, stream or meet. `turn` rotates it, `k` sets the number of bands, `key` the main colour and `rim` the warm centre.
 - Real loudness drives movement. When nothing plays, covers are still.
 - The large surface also follows the pointer.
 - If frames take too long, it lowers its own resolution, never below 45%.

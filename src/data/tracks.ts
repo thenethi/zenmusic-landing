@@ -6,8 +6,8 @@ export interface Track {
   artist: string;
   length: string;
   tags: string[];
-  /** Shape of the standing wave, and the colours of its two lights. */
-  cover: { sym: number; k: number; key: string; rim: string };
+  /** The oil pattern: its shape, angle in radians, number of bands, main colour and warm centre. */
+  cover: { shape: 'ripple' | 'swirl' | 'stream' | 'meet'; turn: number; k: number; key: string; rim: string };
   music: {
     bpm: number;
     voice: 'pluck' | 'keys' | 'pulse' | 'pad';

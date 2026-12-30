@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { SHAPES } from '../engines/liquid';
 import { getTrack, tracks } from './tracks';
 
 test('there are 12 tracks with unique ids', () => {
@@ -8,6 +9,7 @@ test('there are 12 tracks with unique ids', () => {
 test.each(tracks)('$title is complete', (t) => {
   expect(t.length).toMatch(/^\d:\d\d$/);
   expect(t.tags.length).toBeGreaterThanOrEqual(4);
+  expect(SHAPES).toContain(t.cover.shape);
   expect(t.cover.key).toMatch(/^#[0-9a-f]{6}$/);
   expect(t.cover.rim).toMatch(/^#[0-9a-f]{6}$/);
   expect(['pluck', 'keys', 'pulse', 'pad']).toContain(t.music.voice);
