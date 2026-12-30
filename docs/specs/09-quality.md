@@ -30,6 +30,7 @@
 | Lighthouse mobile after the button, figures and globe changes, two runs | Performance 98, 98. The other three 100 |
 | Lighthouse after styles moved into the HTML and covers became pictures | Mobile 100, 100 and desktop 100 for performance |
 | Lighthouse mobile after the phone layout was simplified, two runs | Performance 100, 100. The other three 100 |
+| Lighthouse after the blue palette and oil artwork | Mobile 100, 100 and desktop 100 for performance. The other three 100 |
 | Lighthouse desktop on a copied slow connection, 1.9 s to the first reply | Performance 73 before those changes, 75 and 76 after. The wait itself is the limit |
 | Lighthouse desktop, one run, before those changes | 100 in all four |
 | Largest contentful paint, mobile | 0.8 s |

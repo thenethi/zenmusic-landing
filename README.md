@@ -23,7 +23,7 @@ npm run dev
 ## Design decisions
 
 - **The hero demonstrates the product.** Four scenes each play with their own song. Skipping changes both.
-- **Black and white interface, colour from content.** Film and cover art bring the colour, so nothing competes with them.
+- **One blue, used with care.** It is the accent on zenmusicgroup.com. Buttons stay black and white so they stand out, and every cover is drawn in the same colour family.
 - **Motion has a job.** Covers move with the real loudness of the track. Steps slide over each other because they happen in order.
 - **People can try it.** Search by feel, play any track, split a fee.
 - **Nothing is invented.** Quotes are labelled placeholders. Catalog figures come from zenmusicgroup.com.
