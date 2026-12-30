@@ -15,13 +15,11 @@ Seven tiles: search with a scene, ownership, one thread, signatures, contract ch
 | You have the scene | Film | Opens the form as a buyer |
 | You have the song | Live liquid | Opens the form as a rights holder |
 
+Each panel names its audience and gives three reasons to join, all described on zenmusicgroup.com.
+
 ## Pay once
 
 A slider from $1,000 to $20,000 in steps of $500. The fee splits 50 / 25 / 25 between a label and two publishers. The parts always add up to the fee. Labelled as an example. On phones each owner is one slim row.
-
-## In their words
-
-Two rows of **placeholder** cards moving in opposite directions, with a vignette at the edges. Phones show one row. They pause on hover and with a button. With reduced motion they stay still and scroll by hand. Replace each with a real, approved quote, or remove the section.
 
 ## FAQ
 

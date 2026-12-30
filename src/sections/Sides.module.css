@@ -4,6 +4,8 @@
 }
 
 .side {
+  --shade-to: 52%;
+
   height: max(100svh, 680px);
 }
 
@@ -12,8 +14,18 @@
 }
 
 .side p {
-  max-width: 25em;
-  margin: var(--s3) 0 24px;
+  margin-top: var(--s4);
+  font-weight: 600;
+}
+
+.side ul {
+  max-width: 30em;
+  margin: var(--s4) 0 var(--s7);
+}
+
+.side li {
+  padding-block: var(--s3);
+  border-top: 1px solid var(--edge-bright);
 }
 
 .side a {
