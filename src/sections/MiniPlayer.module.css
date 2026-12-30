@@ -5,12 +5,12 @@
   bottom: 20px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 8px 8px 20px;
+  gap: var(--s3);
+  padding: var(--s2) var(--s2) var(--s2) var(--s5);
   border-radius: var(--r-full);
   background: var(--black);
   color: var(--white);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3);
+  box-shadow: 0 0 0 1px var(--edge-bright);
   font-weight: 500;
   animation: arrive 0.5s var(--ease);
 }
@@ -25,7 +25,7 @@
   .mini {
     right: 14px;
     bottom: 14px;
-    padding: 6px;
+    padding: var(--s2);
   }
 
   .mini > span {

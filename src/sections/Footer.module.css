@@ -1,5 +1,5 @@
 .footer {
-  padding: var(--gap) var(--gut) 24px;
+  padding: var(--gap) var(--gut) var(--s6);
   overflow: hidden;
   background: var(--mask);
 }
@@ -7,19 +7,19 @@
 .top {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 40px var(--gut);
+  gap: var(--s10) var(--gut);
 }
 
 .pitch {
   max-width: 15em;
-  font-size: clamp(1.375rem, 2.2vw, 2.125rem);
+  font-size: var(--t-xl);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.035em;
 }
 
 .top h2 {
-  margin-bottom: 8px;
+  margin-bottom: var(--s2);
   font-size: var(--t-s);
   font-weight: 600;
   line-height: 1.45;
@@ -47,7 +47,7 @@
 .wordmark {
   position: relative;
   isolation: isolate;
-  margin: clamp(56px, 7vw, 120px) calc(var(--gut) * -1) 0;
+  margin: var(--stack) calc(var(--gut) * -1) 0;
   overflow: hidden;
 }
 
@@ -57,7 +57,7 @@
   padding: 0.06em 0 0.24em;
   background: var(--mask);
   color: var(--white);
-  font-size: 11.6vw;
+  font-size: var(--t-wordmark);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.06em;
@@ -70,8 +70,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 48px;
-  padding-bottom: 60px; /* room for the mini player */
+  gap: var(--s2) var(--s12);
+  padding-bottom: var(--s15); /* room for the mini player */
   font-size: var(--t-s);
   color: var(--ash);
 }
@@ -92,7 +92,6 @@
   /* Three lines, so the letters are still big enough to be a window. */
   .wordmark p {
     padding-inline: var(--gut);
-    font-size: 28.5vw;
     line-height: 0.88;
     text-align: left;
     white-space: normal;

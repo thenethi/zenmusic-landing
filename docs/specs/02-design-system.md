@@ -6,15 +6,18 @@ One blue on near-black. The blue is the accent on zenmusicgroup.com, so the page
 
 ## Tokens
 
-All in `src/styles/tokens.css`.
+All in `src/styles/tokens.css`. `src/styles/tokens.test.ts` fails if a component has its own colour, type size or spacing.
 
 | Group | Tokens |
 | --- | --- |
 | Colour | `--black --white --panel --bubble --grey --ash --line --field --error`, and the blues: `--blue --blue-deep --blue-dark --blue-night --tint` |
-| Type | `--font --heavy --tight`, and sizes `--t-s --t-m --t-l --t-xl --t-xxl`, fluid between phone and desktop |
-| Space | `--gut` for page sides, `--gap` between sections, `--s1` to `--s6` inside them |
+| Over pictures | `--shade-soft --shade --shade-strong --glass`, hairlines `--edge --edge-bright --edge-any`, and one `--shadow` |
+| Type | `--font --heavy --tight`, and sizes `--t-xs` to `--t-4xl`, `--t-hero` and `--t-wordmark`, fluid between phone and desktop |
+| Space | Steps of 4 px, so `--s3` is 12 px. Fluid: `--pad-s --pad-m --pad-l` inside things, `--stack` from heading to content, `--gut` for page sides, `--gap` between sections |
 | Shape | `--r-s --r-m --r-l --r-full` |
 | Motion | `--ease` and `--fast --slow` |
+
+Phones change the tokens themselves, so sections need no size of their own.
 
 Track colours (`key`, `rim`) belong to the track, so they live in `tracks.json`. They stay between cyan and indigo, with a warm centre.
 

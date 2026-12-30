@@ -42,7 +42,7 @@
 }
 
 .note {
-  margin-top: var(--s2);
+  margin-top: var(--s4);
   font-size: var(--t-s);
   color: var(--grey);
 }
@@ -56,9 +56,9 @@
   .swipe.swipe {
     display: flex;
     align-items: stretch;
-    gap: 12px;
+    gap: var(--s3);
     margin-inline: calc(var(--gut) * -1);
-    padding: 4px var(--gut);
+    padding: var(--s1) var(--gut);
     overflow: auto hidden;
     scroll-padding-inline: var(--gut);
     scroll-snap-type: x mandatory;

@@ -57,11 +57,11 @@ h2 {
 }
 
 h1 {
-  font-size: var(--t-xxl);
+  font-size: var(--t-4xl);
 }
 
 h2 {
-  font-size: var(--t-xl);
+  font-size: var(--t-3xl);
   text-wrap: balance;
 }
 

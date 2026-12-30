@@ -2,7 +2,7 @@
   background: var(--tint);
   display: grid;
   grid-template-columns: 2fr 3fr;
-  gap: var(--s5) var(--gut);
+  gap: var(--s12) var(--gut);
 }
 
 .faq details {
@@ -17,9 +17,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--s6);
   min-height: 80px;
-  padding: 18px 0;
+  padding: var(--s5) 0;
   font-size: var(--t-l);
   font-weight: 500;
   line-height: 1.2;
@@ -52,7 +52,7 @@
 
 .faq details p {
   max-width: 36em;
-  padding: 0 40px 28px 0;
+  padding: 0 var(--s10) var(--s7) 0;
   color: var(--grey);
 }
 

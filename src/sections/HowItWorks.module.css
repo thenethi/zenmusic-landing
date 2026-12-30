@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 3fr 2fr;
   align-items: end;
-  gap: 20px var(--gut);
+  gap: var(--s5) var(--gut);
 }
 
 .top p {
@@ -12,8 +12,8 @@
 
 .stack {
   display: grid;
-  gap: 24px;
-  margin-top: var(--s6);
+  gap: var(--s6);
+  margin-top: var(--stack);
 }
 
 /* Each card stops a little lower than the last, so the pile shows its edges. */
@@ -25,7 +25,7 @@
 .card {
   height: min(78svh, 760px);
   min-height: 460px;
-  padding: clamp(22px, 3vw, 48px);
+  padding: var(--pad-m);
   border-radius: clamp(22px, 2.4vw, 36px);
   transform: scale(calc(1 - var(--covered, 0) * 0.06));
   transform-origin: 50% 0;
@@ -34,7 +34,7 @@
 .time {
   margin-bottom: auto;
   align-self: flex-end;
-  padding: 9px 16px;
+  padding: var(--s2) var(--s4);
   border-radius: var(--r-full);
   background: var(--blue);
   color: var(--black);
@@ -46,11 +46,11 @@
   display: grid;
   grid-template-columns: 3fr 2fr;
   align-items: end;
-  gap: 20px var(--gut);
+  gap: var(--s5) var(--gut);
 }
 
 .body h3 {
-  font-size: var(--t-xxl);
+  font-size: var(--t-4xl);
   font-weight: var(--heavy);
   line-height: 1;
   letter-spacing: var(--tight);
@@ -63,7 +63,7 @@
 }
 
 .note {
-  margin-top: var(--s4);
+  margin-top: var(--s7);
   font-size: var(--t-s);
   color: var(--ash);
 }
@@ -75,7 +75,7 @@
   }
 
   .body {
-    gap: 12px;
+    gap: var(--s3);
   }
 
   .slot {
@@ -85,10 +85,6 @@
   .card {
     height: min(70svh, 600px);
     min-height: 400px;
-  }
-
-  .body h3 {
-    font-size: clamp(2.5rem, 13vw, 6rem);
   }
 }
 
@@ -107,10 +103,6 @@
   .card {
     height: calc(100svh - 120px);
     min-height: 240px;
-    padding: 20px 24px;
-  }
-
-  .body h3 {
-    font-size: clamp(2.25rem, 13svh, 4rem);
+    padding: var(--s5) var(--s6);
   }
 }
