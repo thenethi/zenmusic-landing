@@ -2,7 +2,7 @@
 
 ## From brief to broadcast
 
-Seven tiles: search with a scene, ownership, one thread, signatures, contract checks, no account needed, private briefs. Every feature is one Zen Music Group describes publicly. Sample terms are labelled as examples. On phones the tiles are one row to swipe, which takes keyboard focus only while it scrolls.
+Seven tiles: search with a scene, ownership, one thread, signatures, contract checks, no account needed, private briefs. Every feature is one Zen Music Group describes publicly. Sample terms are labelled as examples. Four tiles carry oil artwork from the same shader as the covers, shaded so the text stays readable. On phones the tiles are one row to swipe, which takes keyboard focus only while it scrolls.
 
 ## Catalog
 

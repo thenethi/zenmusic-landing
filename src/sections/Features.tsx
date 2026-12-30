@@ -66,7 +66,9 @@ export function Features() {
           </ul>
         </article>
 
-        <article className={styles.tile}>
+        <article className={cx(styles.tile, styles.oil)}>
+          <Cover track={getTrack('paper-boats')} width={420} height={420} />
+          <div className={styles.shade} />
           <h3>Every owner, one thread</h3>
           <ul className={styles.chat}>
             <li>Worldwide, one year?</li>
@@ -79,7 +81,9 @@ export function Features() {
           <Signatures />
         </article>
 
-        <article className={cx(styles.tile, styles.wide)}>
+        <article className={cx(styles.tile, styles.wide, styles.oil)}>
+          <Cover track={getTrack('undertow')} width={840} height={420} />
+          <div className={styles.shade} />
           <div>
             <h3>Contracts checked against the deal</h3>
             <p>If a draft doesn’t match what you agreed, it gets flagged.</p>
@@ -111,14 +115,16 @@ export function Features() {
           </table>
         </article>
 
-        <article className={cx(styles.tile, styles.light)}>
+        <article className={cx(styles.tile, styles.oil)}>
+          <Cover track={getTrack('run-the-ridge')} width={420} height={420} />
+          <div className={styles.shade} />
           <h3>No account needed</h3>
           <span className={cx(styles.pill, styles.blue)}>Review and sign</span>
           <p>Co-owners can review, chat and sign through a secure link.</p>
         </article>
 
         <article className={cx(styles.tile, styles.pictured)}>
-          <Cover track={getTrack('slow-tide')} width={420} height={420} zoom={1.1} />
+          <Cover track={getTrack('tin-parade')} width={420} height={420} zoom={1.1} />
           <div className={styles.shade} />
           <div>
             <h3>Your briefs stay yours</h3>
